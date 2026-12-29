@@ -1,0 +1,11 @@
+{
+  "Timer": {"primary":"ct","settings":{
+    "ct":{"rule":"fiper_ct","stream":"score_timer","q":0.95},
+    "tvt":{"rule":"fiper_tvt","stream":"score_timer","q":0.95}}},
+  "Early cue": {"primary":"high","settings":{
+    "high":{"rule":"sentinel_t_iid","stream":"score_cue","q":0.95},
+    "low":{"rule":"sentinel_t_iid","stream":"score_cue","q":0.65}}},
+  "Cumulative": {"primary":"high","settings":{
+    "high":{"rule":"sentinel_ep_iid_cum","stream":"score_sum","q":0.95},
+    "low":{"rule":"sentinel_ep_iid_cum","stream":"score_sum","q":0.5}}}
+}

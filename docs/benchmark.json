@@ -1,0 +1,531 @@
+{
+  "draws": 1000,
+  "landmarks": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "lerobot": {
+    "episodes": 20,
+    "files": {
+      "meta/episodes.jsonl": "08b2357637a7e263bff08dca8fba31accf01c83a2e2e6487009ffe2b4a76230d",
+      "meta/info.json": "5a56e1b7283d841cf529e37fbb337156773af104af078c22467e6e7fe7c68cdb"
+    },
+    "fps": 10,
+    "frames": 119,
+    "metadata_sha256": "5966a8b9ad17796115bbff4b3f911528a9d9740cb28a0abc9c96fc87a0643edc",
+    "outcomes_sha256": "b70b4ab0b0c9996cb50b8fa6c502d003a06696d5b54a11d94412d5ae8f79b84f",
+    "scores_sha256": "e7839ef4ca55eb568748c675292200697b3ef200d529f650fe7281151f40aa4f",
+    "synthetic": true,
+    "version": "v2.1"
+  },
+  "plan": {
+    "Cumulative": {
+      "primary": "high",
+      "settings": {
+        "high": {
+          "q": 0.95,
+          "rule": "sentinel_ep_iid_cum",
+          "stream": "score_sum"
+        },
+        "low": {
+          "q": 0.5,
+          "rule": "sentinel_ep_iid_cum",
+          "stream": "score_sum"
+        }
+      }
+    },
+    "Early cue": {
+      "primary": "high",
+      "settings": {
+        "high": {
+          "q": 0.95,
+          "rule": "sentinel_t_iid",
+          "stream": "score_cue"
+        },
+        "low": {
+          "q": 0.65,
+          "rule": "sentinel_t_iid",
+          "stream": "score_cue"
+        }
+      }
+    },
+    "Timer": {
+      "primary": "ct",
+      "settings": {
+        "ct": {
+          "q": 0.95,
+          "rule": "fiper_ct",
+          "stream": "score_timer"
+        },
+        "tvt": {
+          "q": 0.95,
+          "rule": "fiper_tvt",
+          "stream": "score_timer"
+        }
+      }
+    }
+  },
+  "profiles_sha256": "1eebd665f4144b02750af248f6d6443fec5159a142fae8fc84b453e764b3d5ae",
+  "seed": 42,
+  "sha256": "e167876e5159f9e96921c809d2ae2c36eff16cdc7c4cd0ddd9508d14c2ebe833",
+  "synthetic": true,
+  "tasks": {
+    "toy_grasp": {
+      "cal_success": 5,
+      "ceiling": 1.0,
+      "full": {
+        "bootstrap_draws": 1000,
+        "disjoint_leaders_share": 0.757,
+        "failure": 5,
+        "methods": {
+          "Cumulative": {
+            "bacc": 0.75,
+            "clock": 0.75,
+            "delta": 0.0,
+            "delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_rank": 2.5,
+            "delta_rank_ci95": [
+              1.5,
+              2.5
+            ],
+            "delta_rank_top_share": 0.08183333333333327,
+            "rank": 3.0,
+            "rank_ci95": [
+              2.0,
+              3.0
+            ],
+            "rank_top_share": 0.0005
+          },
+          "Early cue": {
+            "bacc": 0.85,
+            "clock": 0.75,
+            "delta": 0.1,
+            "delta_ci95": [
+              -0.1,
+              0.3
+            ],
+            "delta_rank": 1.0,
+            "delta_rank_ci95": [
+              1.0,
+              3.0
+            ],
+            "delta_rank_top_share": 0.8363333333333353,
+            "rank": 2.0,
+            "rank_ci95": [
+              1.5,
+              3.0
+            ],
+            "rank_top_share": 0.0195
+          },
+          "Timer": {
+            "bacc": 1.0,
+            "clock": 1.0,
+            "delta": 0.0,
+            "delta_ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_rank": 2.5,
+            "delta_rank_ci95": [
+              1.5,
+              2.5
+            ],
+            "delta_rank_top_share": 0.08183333333333327,
+            "rank": 1.0,
+            "rank_ci95": [
+              1.0,
+              1.5
+            ],
+            "rank_top_share": 0.98
+          }
+        },
+        "step": null,
+        "success": 10,
+        "tau_b": 0.0,
+        "tau_ci95": [
+          0.0,
+          0.8164965809277261
+        ],
+        "tau_defined": 879
+      },
+      "horizon": 10,
+      "landmarks": {
+        "0.25": {
+          "bootstrap_draws": 1000,
+          "disjoint_leaders_share": 0.0,
+          "failure": 5,
+          "methods": {
+            "Cumulative": {
+              "bacc": 0.5,
+              "clock": 0.5,
+              "delta": 0.0,
+              "delta_ci95": [
+                0.0,
+                0.0
+              ],
+              "delta_rank": 2.5,
+              "delta_rank_ci95": [
+                2.5,
+                2.5
+              ],
+              "delta_rank_top_share": 0.0,
+              "rank": 2.5,
+              "rank_ci95": [
+                2.5,
+                2.5
+              ],
+              "rank_top_share": 0.0
+            },
+            "Early cue": {
+              "bacc": 0.85,
+              "clock": 0.5,
+              "delta": 0.35,
+              "delta_ci95": [
+                0.2,
+                0.5
+              ],
+              "delta_rank": 1.0,
+              "delta_rank_ci95": [
+                1.0,
+                1.0
+              ],
+              "delta_rank_top_share": 1.0,
+              "rank": 1.0,
+              "rank_ci95": [
+                1.0,
+                1.0
+              ],
+              "rank_top_share": 1.0
+            },
+            "Timer": {
+              "bacc": 0.5,
+              "clock": 0.5,
+              "delta": 0.0,
+              "delta_ci95": [
+                0.0,
+                0.0
+              ],
+              "delta_rank": 2.5,
+              "delta_rank_ci95": [
+                2.5,
+                2.5
+              ],
+              "delta_rank_top_share": 0.0,
+              "rank": 2.5,
+              "rank_ci95": [
+                2.5,
+                2.5
+              ],
+              "rank_top_share": 0.0
+            }
+          },
+          "step": 2,
+          "success": 10,
+          "tau_b": 1.0,
+          "tau_ci95": [
+            1.0,
+            1.0
+          ],
+          "tau_defined": 1000
+        },
+        "0.5": {
+          "bootstrap_draws": 1000,
+          "disjoint_leaders_share": 0.0,
+          "failure": 5,
+          "methods": {
+            "Cumulative": {
+              "bacc": 0.6,
+              "clock": 0.5,
+              "delta": 0.1,
+              "delta_ci95": [
+                -0.2,
+                0.4
+              ],
+              "delta_rank": 2.0,
+              "delta_rank_ci95": [
+                1.0,
+                3.0
+              ],
+              "delta_rank_top_share": 0.13333333333333333,
+              "rank": 2.0,
+              "rank_ci95": [
+                1.0,
+                3.0
+              ],
+              "rank_top_share": 0.13333333333333333
+            },
+            "Early cue": {
+              "bacc": 0.8,
+              "clock": 0.5,
+              "delta": 0.3,
+              "delta_ci95": [
+                0.1,
+                0.5
+              ],
+              "delta_rank": 1.0,
+              "delta_rank_ci95": [
+                1.0,
+                2.0
+              ],
+              "delta_rank_top_share": 0.8633333333333333,
+              "rank": 1.0,
+              "rank_ci95": [
+                1.0,
+                2.0
+              ],
+              "rank_top_share": 0.8633333333333333
+            },
+            "Timer": {
+              "bacc": 0.5,
+              "clock": 0.5,
+              "delta": 0.0,
+              "delta_ci95": [
+                0.0,
+                0.0
+              ],
+              "delta_rank": 3.0,
+              "delta_rank_ci95": [
+                2.0,
+                3.0
+              ],
+              "delta_rank_top_share": 0.003333333333333333,
+              "rank": 3.0,
+              "rank_ci95": [
+                2.0,
+                3.0
+              ],
+              "rank_top_share": 0.003333333333333333
+            }
+          },
+          "step": 5,
+          "success": 5,
+          "tau_b": 1.0,
+          "tau_ci95": [
+            1.0,
+            1.0
+          ],
+          "tau_defined": 996
+        },
+        "0.75": {
+          "failure": 5,
+          "reason": "Insufficient landmark or outcome support",
+          "step": 7,
+          "success": 0
+        }
+      },
+      "late_test_updates": 0,
+      "profiles": {
+        "Cumulative": {
+          "a3": {
+            "folds": [
+              {
+                "held_fold": 0,
+                "held_twa": 0.45925925925925926,
+                "n": 8,
+                "reused_twa": 0.49629629629629635,
+                "selected": "high"
+              },
+              {
+                "held_fold": 1,
+                "held_twa": 0.6333333333333333,
+                "n": 7,
+                "reused_twa": 0.6333333333333333,
+                "selected": "low"
+              }
+            ],
+            "held_twa": 0.5462962962962963,
+            "reused_setting": "low",
+            "reused_twa": 0.5648148148148149,
+            "sensitivity": -0.0185185185185186
+          },
+          "clock_a3": {
+            "folds": [
+              {
+                "held_fold": 0,
+                "held_twa": 0.4777777777777778,
+                "n": 8,
+                "reused_twa": 0.4777777777777778,
+                "selected": "low"
+              },
+              {
+                "held_fold": 1,
+                "held_twa": 0.5777777777777777,
+                "n": 7,
+                "reused_twa": 0.5777777777777777,
+                "selected": "low"
+              }
+            ],
+            "held_twa": 0.5277777777777778,
+            "reused_setting": "low",
+            "reused_twa": 0.5277777777777778,
+            "sensitivity": 0.0
+          },
+          "primary": "high",
+          "thresholds": {
+            "high": {
+              "clock": [
+                5.0
+              ],
+              "signal": [
+                6.0
+              ]
+            },
+            "low": {
+              "clock": [
+                4.0
+              ],
+              "signal": [
+                5.0
+              ]
+            }
+          }
+        },
+        "Early cue": {
+          "a3": {
+            "folds": [
+              {
+                "held_fold": 0,
+                "held_twa": 0.762962962962963,
+                "n": 8,
+                "reused_twa": 0.762962962962963,
+                "selected": "high"
+              },
+              {
+                "held_fold": 1,
+                "held_twa": 0.8444444444444444,
+                "n": 7,
+                "reused_twa": 0.8444444444444444,
+                "selected": "high"
+              }
+            ],
+            "held_twa": 0.8037037037037037,
+            "reused_setting": "high",
+            "reused_twa": 0.8037037037037037,
+            "sensitivity": 0.0
+          },
+          "clock_a3": {
+            "folds": [
+              {
+                "held_fold": 0,
+                "held_twa": 0.5333333333333333,
+                "n": 8,
+                "reused_twa": 0.5333333333333333,
+                "selected": "low"
+              },
+              {
+                "held_fold": 1,
+                "held_twa": 0.6333333333333333,
+                "n": 7,
+                "reused_twa": 0.6333333333333333,
+                "selected": "low"
+              }
+            ],
+            "held_twa": 0.5833333333333333,
+            "reused_setting": "low",
+            "reused_twa": 0.5833333333333333,
+            "sensitivity": 0.0
+          },
+          "primary": "high",
+          "thresholds": {
+            "high": {
+              "clock": [
+                4.849999999999998
+              ],
+              "signal": [
+                0.5
+              ]
+            },
+            "low": {
+              "clock": [
+                2.950000000000001
+              ],
+              "signal": [
+                0.4
+              ]
+            }
+          }
+        },
+        "Timer": {
+          "a3": {
+            "folds": [
+              {
+                "held_fold": 0,
+                "held_twa": 0.6666666666666666,
+                "n": 8,
+                "reused_twa": 0.6666666666666666,
+                "selected": "ct"
+              },
+              {
+                "held_fold": 1,
+                "held_twa": 0.6666666666666667,
+                "n": 7,
+                "reused_twa": 0.6666666666666667,
+                "selected": "ct"
+              }
+            ],
+            "held_twa": 0.6666666666666667,
+            "reused_setting": "ct",
+            "reused_twa": 0.6666666666666667,
+            "sensitivity": 0.0
+          },
+          "clock_a3": {
+            "folds": [
+              {
+                "held_fold": 0,
+                "held_twa": 0.6666666666666666,
+                "n": 8,
+                "reused_twa": 0.6666666666666666,
+                "selected": "ct"
+              },
+              {
+                "held_fold": 1,
+                "held_twa": 0.6666666666666667,
+                "n": 7,
+                "reused_twa": 0.6666666666666667,
+                "selected": "ct"
+              }
+            ],
+            "held_twa": 0.6666666666666667,
+            "reused_setting": "ct",
+            "reused_twa": 0.6666666666666667,
+            "sensitivity": 0.0
+          },
+          "primary": "ct",
+          "thresholds": {
+            "ct": {
+              "clock": [
+                6.000001
+              ],
+              "signal": [
+                6.000001
+              ]
+            },
+            "tvt": {
+              "clock": [
+                1.000001,
+                2.000001,
+                3.000001,
+                4.000001,
+                5.000001,
+                6.000001
+              ],
+              "signal": [
+                1.000001,
+                2.000001,
+                3.000001,
+                4.000001,
+                5.000001,
+                6.000001
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "version": "0.3.0"
+}

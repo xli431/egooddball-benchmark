@@ -1,0 +1,781 @@
+{
+  "synthetic": true,
+  "landmark_step": 4,
+  "episodes": [
+    {
+      "id": "synthetic_000",
+      "task": "toy_grasp",
+      "split": "CAL",
+      "failure": 0,
+      "length": 3,
+      "scores": [
+        {
+          "observed_step": 0,
+          "available_step": 0,
+          "score": 0.2
+        },
+        {
+          "observed_step": 1,
+          "available_step": 1,
+          "score": 0.2
+        },
+        {
+          "observed_step": 2,
+          "available_step": 2,
+          "score": 0.2
+        }
+      ]
+    },
+    {
+      "id": "synthetic_001",
+      "task": "toy_grasp",
+      "split": "CAL",
+      "failure": 0,
+      "length": 4,
+      "scores": [
+        {
+          "observed_step": 0,
+          "available_step": 0,
+          "score": 0.2
+        },
+        {
+          "observed_step": 1,
+          "available_step": 1,
+          "score": 0.2
+        },
+        {
+          "observed_step": 2,
+          "available_step": 2,
+          "score": 0.2
+        },
+        {
+          "observed_step": 3,
+          "available_step": 3,
+          "score": 0.2
+        }
+      ]
+    },
+    {
+      "id": "synthetic_002",
+      "task": "toy_grasp",
+      "split": "CAL",
+      "failure": 0,
+      "length": 5,
+      "scores": [
+        {
+          "observed_step": 0,
+          "available_step": 0,
+          "score": 0.2
+        },
+        {
+          "observed_step": 1,
+          "available_step": 1,
+          "score": 0.2
+        },
+        {
+          "observed_step": 2,
+          "available_step": 2,
+          "score": 0.2
+        },
+        {
+          "observed_step": 3,
+          "available_step": 3,
+          "score": 0.2
+        },
+        {
+          "observed_step": 4,
+          "available_step": 4,
+          "score": 0.2
+        }
+      ]
+    },
+    {
+      "id": "synthetic_003",
+      "task": "toy_grasp",
+      "split": "CAL",
+      "failure": 0,
+      "length": 6,
+      "scores": [
+        {
+          "observed_step": 0,
+          "available_step": 0,
+          "score": 0.2
+        },
+        {
+          "observed_step": 1,
+          "available_step": 1,
+          "score": 0.2
+        },
+        {
+          "observed_step": 2,
+          "available_step": 2,
+          "score": 0.2
+        },
+        {
+          "observed_step": 3,
+          "available_step": 3,
+          "score": 0.2
+        },
+        {
+          "observed_step": 4,
+          "available_step": 4,
+          "score": 0.2
+        },
+        {
+          "observed_step": 5,
+          "available_step": 5,
+          "score": 0.2
+        }
+      ]
+    },
+    {
+      "id": "synthetic_004",
+      "task": "toy_grasp",
+      "split": "CAL",
+      "failure": 0,
+      "length": 6,
+      "scores": [
+        {
+          "observed_step": 0,
+          "available_step": 0,
+          "score": 0.2
+        },
+        {
+          "observed_step": 1,
+          "available_step": 1,
+          "score": 0.2
+        },
+        {
+          "observed_step": 2,
+          "available_step": 2,
+          "score": 0.2
+        },
+        {
+          "observed_step": 3,
+          "available_step": 3,
+          "score": 0.2
+        },
+        {
+          "observed_step": 4,
+          "available_step": 4,
+          "score": 0.2
+        },
+        {
+          "observed_step": 5,
+          "available_step": 5,
+          "score": 0.2
+        }
+      ]
+    },
+    {
+      "id": "synthetic_005",
+      "task": "toy_grasp",
+      "split": "TEST",
+      "failure": 0,
+      "length": 3,
+      "scores": [
+        {
+          "observed_step": 0,
+          "available_step": 0,
+          "score": 0.2
+        },
+        {
+          "observed_step": 1,
+          "available_step": 1,
+          "score": 0.2
+        },
+        {
+          "observed_step": 2,
+          "available_step": 2,
+          "score": 0.2
+        }
+      ]
+    },
+    {
+      "id": "synthetic_006",
+      "task": "toy_grasp",
+      "split": "TEST",
+      "failure": 0,
+      "length": 3,
+      "scores": [
+        {
+          "observed_step": 0,
+          "available_step": 0,
+          "score": 0.2
+        },
+        {
+          "observed_step": 1,
+          "available_step": 1,
+          "score": 0.2
+        },
+        {
+          "observed_step": 2,
+          "available_step": 2,
+          "score": 0.2
+        }
+      ]
+    },
+    {
+      "id": "synthetic_007",
+      "task": "toy_grasp",
+      "split": "TEST",
+      "failure": 0,
+      "length": 3,
+      "scores": [
+        {
+          "observed_step": 0,
+          "available_step": 0,
+          "score": 0.2
+        },
+        {
+          "observed_step": 1,
+          "available_step": 1,
+          "score": 0.2
+        },
+        {
+          "observed_step": 2,
+          "available_step": 2,
+          "score": 0.2
+        }
+      ]
+    },
+    {
+      "id": "synthetic_008",
+      "task": "toy_grasp",
+      "split": "TEST",
+      "failure": 0,
+      "length": 3,
+      "scores": [
+        {
+          "observed_step": 0,
+          "available_step": 0,
+          "score": 0.2
+        },
+        {
+          "observed_step": 1,
+          "available_step": 1,
+          "score": 0.2
+        },
+        {
+          "observed_step": 2,
+          "available_step": 2,
+          "score": 0.2
+        }
+      ]
+    },
+    {
+      "id": "synthetic_009",
+      "task": "toy_grasp",
+      "split": "TEST",
+      "failure": 0,
+      "length": 3,
+      "scores": [
+        {
+          "observed_step": 0,
+          "available_step": 0,
+          "score": 0.2
+        },
+        {
+          "observed_step": 1,
+          "available_step": 1,
+          "score": 0.2
+        },
+        {
+          "observed_step": 2,
+          "available_step": 2,
+          "score": 0.2
+        }
+      ]
+    },
+    {
+      "id": "synthetic_010",
+      "task": "toy_grasp",
+      "split": "TEST",
+      "failure": 0,
+      "length": 6,
+      "scores": [
+        {
+          "observed_step": 0,
+          "available_step": 0,
+          "score": 0.2
+        },
+        {
+          "observed_step": 1,
+          "available_step": 1,
+          "score": 0.2
+        },
+        {
+          "observed_step": 2,
+          "available_step": 2,
+          "score": 0.2
+        },
+        {
+          "observed_step": 3,
+          "available_step": 3,
+          "score": 0.2
+        },
+        {
+          "observed_step": 4,
+          "available_step": 4,
+          "score": 0.8
+        },
+        {
+          "observed_step": 5,
+          "available_step": 5,
+          "score": 0.8
+        }
+      ]
+    },
+    {
+      "id": "synthetic_011",
+      "task": "toy_grasp",
+      "split": "TEST",
+      "failure": 0,
+      "length": 6,
+      "scores": [
+        {
+          "observed_step": 0,
+          "available_step": 0,
+          "score": 0.2
+        },
+        {
+          "observed_step": 1,
+          "available_step": 1,
+          "score": 0.2
+        },
+        {
+          "observed_step": 2,
+          "available_step": 2,
+          "score": 0.2
+        },
+        {
+          "observed_step": 3,
+          "available_step": 3,
+          "score": 0.2
+        },
+        {
+          "observed_step": 4,
+          "available_step": 4,
+          "score": 0.2
+        },
+        {
+          "observed_step": 5,
+          "available_step": 5,
+          "score": 0.2
+        }
+      ]
+    },
+    {
+      "id": "synthetic_012",
+      "task": "toy_grasp",
+      "split": "TEST",
+      "failure": 0,
+      "length": 6,
+      "scores": [
+        {
+          "observed_step": 0,
+          "available_step": 0,
+          "score": 0.2
+        },
+        {
+          "observed_step": 1,
+          "available_step": 1,
+          "score": 0.2
+        },
+        {
+          "observed_step": 2,
+          "available_step": 2,
+          "score": 0.2
+        },
+        {
+          "observed_step": 3,
+          "available_step": 3,
+          "score": 0.2
+        },
+        {
+          "observed_step": 4,
+          "available_step": 4,
+          "score": 0.2
+        },
+        {
+          "observed_step": 5,
+          "available_step": 5,
+          "score": 0.2
+        }
+      ]
+    },
+    {
+      "id": "synthetic_013",
+      "task": "toy_grasp",
+      "split": "TEST",
+      "failure": 0,
+      "length": 6,
+      "scores": [
+        {
+          "observed_step": 0,
+          "available_step": 0,
+          "score": 0.2
+        },
+        {
+          "observed_step": 1,
+          "available_step": 1,
+          "score": 0.2
+        },
+        {
+          "observed_step": 2,
+          "available_step": 2,
+          "score": 0.2
+        },
+        {
+          "observed_step": 3,
+          "available_step": 3,
+          "score": 0.2
+        },
+        {
+          "observed_step": 4,
+          "available_step": 4,
+          "score": 0.2
+        },
+        {
+          "observed_step": 5,
+          "available_step": 5,
+          "score": 0.2
+        }
+      ]
+    },
+    {
+      "id": "synthetic_014",
+      "task": "toy_grasp",
+      "split": "TEST",
+      "failure": 0,
+      "length": 6,
+      "scores": [
+        {
+          "observed_step": 0,
+          "available_step": 0,
+          "score": 0.2
+        },
+        {
+          "observed_step": 1,
+          "available_step": 1,
+          "score": 0.2
+        },
+        {
+          "observed_step": 2,
+          "available_step": 2,
+          "score": 0.2
+        },
+        {
+          "observed_step": 3,
+          "available_step": 3,
+          "score": 0.2
+        },
+        {
+          "observed_step": 4,
+          "available_step": 4,
+          "score": 0.2
+        },
+        {
+          "observed_step": 5,
+          "available_step": 5,
+          "score": 0.2
+        }
+      ]
+    },
+    {
+      "id": "synthetic_015",
+      "task": "toy_grasp",
+      "split": "TEST",
+      "failure": 1,
+      "length": 10,
+      "scores": [
+        {
+          "observed_step": 0,
+          "available_step": 0,
+          "score": 0.2
+        },
+        {
+          "observed_step": 1,
+          "available_step": 1,
+          "score": 0.2
+        },
+        {
+          "observed_step": 2,
+          "available_step": 2,
+          "score": 0.2
+        },
+        {
+          "observed_step": 3,
+          "available_step": 3,
+          "score": 0.2
+        },
+        {
+          "observed_step": 4,
+          "available_step": 4,
+          "score": 0.8
+        },
+        {
+          "observed_step": 5,
+          "available_step": 5,
+          "score": 0.8
+        },
+        {
+          "observed_step": 6,
+          "available_step": 6,
+          "score": 0.8
+        },
+        {
+          "observed_step": 7,
+          "available_step": 7,
+          "score": 0.8
+        },
+        {
+          "observed_step": 8,
+          "available_step": 8,
+          "score": 0.8
+        },
+        {
+          "observed_step": 9,
+          "available_step": 9,
+          "score": 0.8
+        }
+      ]
+    },
+    {
+      "id": "synthetic_016",
+      "task": "toy_grasp",
+      "split": "TEST",
+      "failure": 1,
+      "length": 10,
+      "scores": [
+        {
+          "observed_step": 0,
+          "available_step": 0,
+          "score": 0.2
+        },
+        {
+          "observed_step": 1,
+          "available_step": 1,
+          "score": 0.2
+        },
+        {
+          "observed_step": 2,
+          "available_step": 2,
+          "score": 0.2
+        },
+        {
+          "observed_step": 3,
+          "available_step": 3,
+          "score": 0.2
+        },
+        {
+          "observed_step": 4,
+          "available_step": 4,
+          "score": 0.8
+        },
+        {
+          "observed_step": 5,
+          "available_step": 5,
+          "score": 0.8
+        },
+        {
+          "observed_step": 6,
+          "available_step": 6,
+          "score": 0.8
+        },
+        {
+          "observed_step": 7,
+          "available_step": 7,
+          "score": 0.8
+        },
+        {
+          "observed_step": 8,
+          "available_step": 8,
+          "score": 0.8
+        },
+        {
+          "observed_step": 9,
+          "available_step": 9,
+          "score": 0.8
+        }
+      ]
+    },
+    {
+      "id": "synthetic_017",
+      "task": "toy_grasp",
+      "split": "TEST",
+      "failure": 1,
+      "length": 10,
+      "scores": [
+        {
+          "observed_step": 0,
+          "available_step": 0,
+          "score": 0.2
+        },
+        {
+          "observed_step": 1,
+          "available_step": 1,
+          "score": 0.2
+        },
+        {
+          "observed_step": 2,
+          "available_step": 2,
+          "score": 0.2
+        },
+        {
+          "observed_step": 3,
+          "available_step": 3,
+          "score": 0.2
+        },
+        {
+          "observed_step": 4,
+          "available_step": 4,
+          "score": 0.8
+        },
+        {
+          "observed_step": 5,
+          "available_step": 5,
+          "score": 0.8
+        },
+        {
+          "observed_step": 6,
+          "available_step": 6,
+          "score": 0.8
+        },
+        {
+          "observed_step": 7,
+          "available_step": 7,
+          "score": 0.8
+        },
+        {
+          "observed_step": 8,
+          "available_step": 8,
+          "score": 0.8
+        },
+        {
+          "observed_step": 9,
+          "available_step": 9,
+          "score": 0.8
+        }
+      ]
+    },
+    {
+      "id": "synthetic_018",
+      "task": "toy_grasp",
+      "split": "TEST",
+      "failure": 1,
+      "length": 10,
+      "scores": [
+        {
+          "observed_step": 0,
+          "available_step": 0,
+          "score": 0.2
+        },
+        {
+          "observed_step": 1,
+          "available_step": 1,
+          "score": 0.2
+        },
+        {
+          "observed_step": 2,
+          "available_step": 2,
+          "score": 0.2
+        },
+        {
+          "observed_step": 3,
+          "available_step": 3,
+          "score": 0.2
+        },
+        {
+          "observed_step": 4,
+          "available_step": 4,
+          "score": 0.8
+        },
+        {
+          "observed_step": 5,
+          "available_step": 5,
+          "score": 0.8
+        },
+        {
+          "observed_step": 6,
+          "available_step": 6,
+          "score": 0.8
+        },
+        {
+          "observed_step": 7,
+          "available_step": 7,
+          "score": 0.8
+        },
+        {
+          "observed_step": 8,
+          "available_step": 8,
+          "score": 0.8
+        },
+        {
+          "observed_step": 9,
+          "available_step": 9,
+          "score": 0.8
+        }
+      ]
+    },
+    {
+      "id": "synthetic_019",
+      "task": "toy_grasp",
+      "split": "TEST",
+      "failure": 1,
+      "length": 10,
+      "scores": [
+        {
+          "observed_step": 0,
+          "available_step": 0,
+          "score": 0.2
+        },
+        {
+          "observed_step": 1,
+          "available_step": 1,
+          "score": 0.2
+        },
+        {
+          "observed_step": 2,
+          "available_step": 2,
+          "score": 0.2
+        },
+        {
+          "observed_step": 3,
+          "available_step": 3,
+          "score": 0.2
+        },
+        {
+          "observed_step": 4,
+          "available_step": 4,
+          "score": 0.2
+        },
+        {
+          "observed_step": 5,
+          "available_step": 5,
+          "score": 0.2
+        },
+        {
+          "observed_step": 6,
+          "available_step": 6,
+          "score": 0.2
+        },
+        {
+          "observed_step": 7,
+          "available_step": 7,
+          "score": 0.2
+        },
+        {
+          "observed_step": 8,
+          "available_step": 8,
+          "score": 0.2
+        },
+        {
+          "observed_step": 9,
+          "available_step": 9,
+          "score": 0.2
+        }
+      ]
+    }
+  ]
+}

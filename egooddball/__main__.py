@@ -1,0 +1,177 @@
+# SPDX-License-Identifier: Apache-2.0
+import csv
+from contextlib import contextmanager
+import argparse
+import hashlib
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+from . import __version__
+from .core import audit
+from .lerobot import load, write_inventory, digest
+from .records import read
+from .report import write_report
+
+
+@contextmanager
+def staging_directory(out):
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if out.exists():
+        raise ValueError("Output already exists. Choose a new report directory.")
+    with TemporaryDirectory(dir=out.parent) as work:
+        staging = Path(work) / "report"
+        staging.mkdir()
+        yield staging
+        staging.rename(out)
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Offline robot failure monitor audit")
+    parser.add_argument("--version", action="version", version=__version__)
+    parser.add_argument("command", choices=["demo", "audit", "lerobot"])
+    parser.add_argument("--input", type=Path)
+    parser.add_argument(
+        "--outcomes", type=Path, help="LeRobot episode outcomes and split assignments"
+    )
+    parser.add_argument(
+        "--scores", type=Path, help="LeRobot monitor arrivals in episode-local frames"
+    )
+    parser.add_argument("--output", type=Path, default=Path("audit-report"))
+    parser.add_argument("--landmarks", type=float, nargs="+", default=[0.25, 0.5, 0.75])
+    parser.add_argument("--profiles", type=Path, help="Monitor comparison JSON")
+    parser.add_argument("--quantile", type=float)
+    parser.add_argument(
+        "--clock-stride",
+        type=int,
+        help="Assumed fixed sampling interval for metadata-only logs",
+    )
+    parser.add_argument("--quantile-method", choices=["higher", "linear"])
+    parser.add_argument("--draws", type=int, default=1000)
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--synthetic", action="store_true")
+    args = parser.parse_args()
+    if args.profiles and (
+        args.quantile is not None
+        or args.quantile_method
+        or args.clock_stride is not None
+        or (args.command == "lerobot" and not args.scores)
+    ):
+        parser.error(
+            "Profiles require scores and specify their own calibration and clock"
+        )
+    if args.quantile is None:
+        args.quantile = 0.95
+    args.quantile_method = args.quantile_method or "higher"
+    if (args.command != "demo") != bool(args.input):
+        parser.error(
+            "Use lerobot --input ROOT, audit --input FILE, or demo without --input"
+        )
+    if (
+        not 0 < args.quantile < 1
+        or args.draws < 0
+        or not all(0 < x < 1 for x in args.landmarks)
+    ):
+        parser.error(
+            "Quantile and landmarks must be in (0,1); draws must be nonnegative"
+        )
+    if (args.outcomes or args.scores) and args.command != "lerobot":
+        parser.error("--outcomes and --scores require lerobot")
+    if (
+        args.command == "lerobot"
+        and not args.outcomes
+        and (args.scores or args.clock_stride is not None)
+    ):
+        parser.error("--outcomes is required to compute LeRobot metrics")
+    source = args.input or Path(__file__).with_name("demo.csv")
+    out = args.output
+    manifest = None
+    try:
+        synthetic = args.synthetic or not args.input
+        if args.command == "lerobot":
+            entries, manifest, loaded = load(source, args.outcomes, args.scores)
+            synthetic |= manifest["synthetic"]
+            manifest["synthetic"] = synthetic
+            if loaded is None:
+                with staging_directory(out) as stage:
+                    write_inventory(stage, entries, manifest)
+                print(
+                    f"{manifest['episodes']} episodes, {manifest['frames']} frames. Open {out / 'inventory.html'}. No outcomes supplied. Fill {out / 'outcomes.csv'} before auditing."
+                )
+                return
+            tasks, streams = loaded
+            fingerprint = hashlib.sha256(
+                json.dumps(manifest, sort_keys=True).encode()
+            ).hexdigest()
+        else:
+            fingerprint = digest(source)
+            synthetic |= fingerprint == digest(Path(__file__).with_name("demo.csv"))
+            if source.suffix.lower() == ".json":
+                meta = json.loads(source.read_text(encoding="utf-8-sig"))
+                synthetic |= isinstance(meta, dict) and meta.get("synthetic") is True
+            tasks, streams = read(source)
+        if args.profiles:
+            from .benchmark import benchmark
+            from .page import render
+
+            def unique(pairs):
+                if len(dict(pairs)) != len(pairs):
+                    raise ValueError("Duplicate profile key")
+                return dict(pairs)
+
+            plan = json.loads(
+                args.profiles.read_text(encoding="utf-8"), object_pairs_hook=unique
+            )
+            data = dict(
+                version=__version__,
+                synthetic=synthetic,
+                sha256=fingerprint,
+                profiles_sha256=digest(args.profiles),
+                plan=plan,
+                lerobot=manifest,
+                seed=args.seed,
+                draws=args.draws,
+                landmarks=args.landmarks,
+                tasks=benchmark(
+                    tasks, streams, plan, args.landmarks, args.draws, args.seed
+                ),
+            )
+            with staging_directory(out) as stage:
+                render(stage, data)
+            print(out / "index.html")
+            return
+        summary = dict(
+            version=__version__,
+            synthetic=synthetic,
+            sha256=fingerprint,
+            quantile=args.quantile,
+            draws=args.draws,
+            seed=args.seed,
+            landmarks=args.landmarks,
+            quantile_method=args.quantile_method,
+            clock_stride=args.clock_stride,
+            pipeline="paired-grid-max-strict"
+            if streams
+            else ("fixed-grid-clock" if args.clock_stride else "length-only"),
+            tasks=audit(
+                tasks,
+                streams,
+                args.landmarks,
+                args.quantile,
+                args.draws,
+                args.seed,
+                args.clock_stride,
+                args.quantile_method,
+            ),
+        )
+        if manifest:
+            summary["lerobot"] = manifest
+        with staging_directory(out) as stage:
+            write_report(stage, summary)
+        print(out / "audit_report.html")
+    except (OSError, ValueError, TypeError, KeyError, csv.Error, OverflowError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()

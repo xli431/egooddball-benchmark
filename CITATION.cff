@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use the audit protocol, please cite the EgoOddball paper."
+title: "EgoOddball Audit Toolkit"
+type: software
+authors:
+  - name: EgoOddball contributors
+repository-code: "https://github.com/xli431/egooddball-benchmark"
+preferred-citation:
+  type: article
+  journal: arXiv
+  year: 2026
+  identifiers:
+    - type: url
+      value: "https://arxiv.org/abs/2611.38981"
+  authors:
+    - family-names: Li
+      given-names: Zoe
+    - family-names: Fan
+      given-names: Tengwen
+    - family-names: Wang
+      given-names: Anze
+    - family-names: Chen
+      given-names: Xu
+  url: "https://arxiv.org/abs/2611.38981"
+  title: "EgoOddball: Watching or Waiting? Auditing Early Warning in Robot Failure Detection"
