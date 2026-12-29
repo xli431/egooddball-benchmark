@@ -1,0 +1,113 @@
+{
+  "synthetic": true,
+  "per_task": [
+    {
+      "task_group": "toy",
+      "task_id": 0,
+      "metrics": {
+        "per_episode": [
+          {
+            "episode_ix": 0,
+            "seed": 100,
+            "success": true
+          },
+          {
+            "episode_ix": 1,
+            "seed": 101,
+            "success": true
+          },
+          {
+            "episode_ix": 2,
+            "seed": 102,
+            "success": true
+          },
+          {
+            "episode_ix": 3,
+            "seed": 103,
+            "success": true
+          },
+          {
+            "episode_ix": 4,
+            "seed": 104,
+            "success": true
+          },
+          {
+            "episode_ix": 5,
+            "seed": 105,
+            "success": true
+          },
+          {
+            "episode_ix": 6,
+            "seed": 106,
+            "success": true
+          },
+          {
+            "episode_ix": 7,
+            "seed": 107,
+            "success": true
+          },
+          {
+            "episode_ix": 8,
+            "seed": 108,
+            "success": true
+          },
+          {
+            "episode_ix": 9,
+            "seed": 109,
+            "success": true
+          },
+          {
+            "episode_ix": 10,
+            "seed": 110,
+            "success": true
+          },
+          {
+            "episode_ix": 11,
+            "seed": 111,
+            "success": true
+          },
+          {
+            "episode_ix": 12,
+            "seed": 112,
+            "success": false
+          },
+          {
+            "episode_ix": 13,
+            "seed": 113,
+            "success": false
+          },
+          {
+            "episode_ix": 14,
+            "seed": 114,
+            "success": false
+          },
+          {
+            "episode_ix": 15,
+            "seed": 115,
+            "success": false
+          },
+          {
+            "episode_ix": 16,
+            "seed": 116,
+            "success": false
+          },
+          {
+            "episode_ix": 17,
+            "seed": 117,
+            "success": false
+          },
+          {
+            "episode_ix": 18,
+            "seed": 118,
+            "success": false
+          },
+          {
+            "episode_ix": 19,
+            "seed": 119,
+            "success": false
+          }
+        ]
+      }
+    }
+  ]
+}

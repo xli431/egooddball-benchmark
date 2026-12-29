@@ -4,6 +4,16 @@
 
 After policy evaluation, check whether the ranking of failure monitors survives a clock baseline. This offline tool uses recorded outcomes and score arrival times. All bundled trajectories and scores are synthetic. The demo illustrates an evaluation artifact and makes no performance claim about published detectors.
 
+## After lerobot-eval
+
+Install once with `python3 -m pip install .` from this checkout. Keep your usual LeRobot evaluation command. If your logger records measured decision counts in run/lengths.csv, follow it with
+
+```sh
+egooddball audit --input run --lengths run/lengths.csv --output report
+```
+
+The adapter reads run/eval_info.json. Without measured lengths, omit --lengths to generate a template. Add score logs for clock and landmark comparisons. [Input contract and latent forecast example](docs/posteval.md).
+
 ## Reproduce the page
 
 From this checkout with Python 3.9+ and a fresh output directory, run

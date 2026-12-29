@@ -30,7 +30,15 @@ def main():
     parser = argparse.ArgumentParser(description="Offline robot failure monitor audit")
     parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("command", choices=["demo", "audit", "lerobot"])
-    parser.add_argument("--input", type=Path)
+    parser.add_argument(
+        "--input", type=Path, help="Rollout file, eval_info.json, or LeRobot directory"
+    )
+    parser.add_argument(
+        "--lengths", type=Path, help="Measured lengths and splits for eval_info.json"
+    )
+    parser.add_argument(
+        "--latent", type=Path, help="Forecast and observed vectors in JSONL"
+    )
     parser.add_argument(
         "--outcomes", type=Path, help="LeRobot episode outcomes and split assignments"
     )
@@ -51,6 +59,19 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--synthetic", action="store_true")
     args = parser.parse_args()
+    if args.command == "audit" and args.input and args.input.is_dir():
+        args.input = args.input / "eval_info.json"
+    post = (
+        args.command == "audit" and args.input and args.input.name == "eval_info.json"
+    )
+    if (args.lengths or args.latent) and not post:
+        parser.error("--lengths and --latent require audit --input eval_info.json")
+    if args.latent and args.scores:
+        parser.error("Choose either --scores or --latent")
+    if post and args.outcomes:
+        parser.error("eval_info.json supplies outcomes")
+    if post and args.profiles and not (args.scores or args.latent):
+        parser.error("Profiles require score updates")
     if args.profiles and (
         args.quantile is not None
         or args.quantile_method
@@ -75,7 +96,7 @@ def main():
         parser.error(
             "Quantile and landmarks must be in (0,1); draws must be nonnegative"
         )
-    if (args.outcomes or args.scores) and args.command != "lerobot":
+    if (args.outcomes or args.scores) and args.command != "lerobot" and not post:
         parser.error("--outcomes and --scores require lerobot")
     if (
         args.command == "lerobot"
@@ -88,7 +109,28 @@ def main():
     manifest = None
     try:
         synthetic = args.synthetic or not args.input
-        if args.command == "lerobot":
+        if post:
+            from .posteval import load_eval, template
+
+            eps, manifest, loaded = load_eval(
+                source, args.lengths, args.scores, args.latent
+            )
+            synthetic |= manifest["synthetic"]
+            manifest["synthetic"] = synthetic
+            if loaded is None:
+                if args.clock_stride is not None:
+                    raise ValueError("Missing measured lengths")
+                with staging_directory(out) as stage:
+                    template(stage / "lengths.csv", eps)
+                print(
+                    f"No metrics computed. Fill {out/'lengths.csv'} with actual decision counts and splits, then rerun with --lengths and a new output directory."
+                )
+                return
+            tasks, streams = loaded
+            fingerprint = hashlib.sha256(
+                json.dumps(manifest, sort_keys=True).encode()
+            ).hexdigest()
+        elif args.command == "lerobot":
             entries, manifest, loaded = load(source, args.outcomes, args.scores)
             synthetic |= manifest["synthetic"]
             manifest["synthetic"] = synthetic
@@ -165,7 +207,7 @@ def main():
             ),
         )
         if manifest:
-            summary["lerobot"] = manifest
+            summary["evaluation" if post else "lerobot"] = manifest
         with staging_directory(out) as stage:
             write_report(stage, summary)
         print(out / "audit_report.html")

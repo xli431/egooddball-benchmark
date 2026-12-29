@@ -40,6 +40,15 @@ def write_report(out, data):
     html = [
         f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>EgoOddball audit</title><style>{STYLE}</style><header><small>{label} / EGOODDBALL {data["version"]}</small><h1>How much can waiting earn?</h1><p>Offline evaluation · failure = 1 · higher scores indicate higher risk</p></header>'
     ]
+    if "evaluation" in data:
+        m = data["evaluation"]
+        html.append(
+            f'<p>LeRobot evaluation · {m["episodes"]} episodes · measured decision counts</p>'
+        )
+        if "horizon" in m:
+            html.append(
+                f'<p>Latent MSE · {m["dimension"]} dimensions · {m["horizon"]} steps ahead. Alarms use score arrival. Outcome discrimination alone cannot establish warning before onset.</p>'
+            )
     if "lerobot" in data:
         meta = data["lerobot"]
         html.append(

@@ -80,7 +80,7 @@ def render(stage, data):
 <header><b>EGOODDBALL &nbsp; / &nbsp; {tag} &nbsp; / &nbsp; v{data['version']}</b>
 <h1>Does the ranking survive a clock baseline?</h1>
 <p>Each monitor competes against elapsed time under its own alarm rule. Compare the original ranking with the margin over that clock.</p>
-<a href="benchmark.json">Results &amp; settings</a> · <a href="{REPO}">Reproduce the demo</a> · <a href="{REPO}/blob/main/docs/benchmark.md">Methods</a> · <a href="https://arxiv.org/abs/2611.38981">Paper</a></header>"""
+<a href="benchmark.json">Results &amp; settings</a> · <a href="{REPO}">Reproduce the demo</a> · <a href="{REPO}/blob/main/docs/posteval.md">After lerobot-eval</a> · <a href="{REPO}/blob/main/docs/benchmark.md">Methods</a> · <a href="https://arxiv.org/abs/2611.38981">Paper</a></header>"""
     ]
     if data["synthetic"]:
         html.append(
