@@ -1,7 +1,7 @@
 """Adapt the public Apache-2.0 Space to a single GitHub Pages workspace.
 
 Pass the original Space index.html, downloaded from
-https://huggingface.co/spaces/xli431/EgoOddball/raw/7767e34c5edc0a379fc8a7d6e3e89a008758394d/index.html
+https://huggingface.co/spaces/xli431/EgoOddball/raw/30ad0da7ac34cd4ad623ee2eb6b8986ba2bbada8/index.html
 Review changes before bumping the pinned checksum.
 """
 import hashlib
@@ -10,7 +10,7 @@ import re
 import sys
 
 raw = Path(sys.argv[1]).read_bytes()
-if hashlib.sha256(raw).hexdigest() != 'efbf095b3efcca1071c99b459bd539492d2f77d337fa3663af05b90d2237d265':
+if hashlib.sha256(raw).hexdigest() != 'dbb9f066a5af6335c9aa54c207f1163cca2ca4f4b97251140553b0bccbc80c5f':
     raise ValueError('Unexpected Space revision')
 page = raw.decode()
 
@@ -63,7 +63,7 @@ intro=page[start:end]
 paths=intro[intro.index('<div class="paths">'):intro.index('<div class="hero">')]
 paths=paths.replace('Check my recordings →','Check episode mix →').replace('Inspect a sample →','Inspect episode lengths →')
 patch(intro,'''<div class="lead"><div><h1>See beyond the clock.</h1>
-<p>A shared toolkit for <strong>egocentric data providers and buyers</strong>. Measure how often hand–object contact is visible, check agreed delivery requirements and compare supplier costs.</p></div>
+<p>A shared evaluation and delivery inspection toolkit for egocentric data providers and buyers. Measure interaction visibility, compare data quality, and verify deliveries against agreed requirements.</p></div>
 <button class="primary" id="guided">Try guided audit →</button></div>
 <div class="delivery" role="group" aria-label="Egocentric data delivery workflow">
 <button data-jump="visual"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4M6 12h6m-3-3v6"/></svg><span><b>Data providers</b><small>Review footage</small></span></button>

@@ -2,7 +2,11 @@
 
 # EgoOddball — Evaluation & Data Quality for Robot Learning
 
-**See beyond the clock.** Compare robot failure monitors against a sensor-free timer. Egocentric data providers and buyers can use the same review criteria across a delivery.
+**See beyond the clock.**
+
+A shared evaluation and delivery inspection toolkit for egocentric data providers and buyers. Measure interaction visibility, compare data quality, and verify deliveries against agreed requirements.
+
+Compare robot failure monitors against a sensor-free timer. Use the same review criteria across a delivery.
 
 [Review hand–object visibility](https://xli431.github.io/egooddball-benchmark/#visual) → [Check agreed delivery rules](https://xli431.github.io/egooddball-benchmark/#batch) → [Compare cost per visible hour](https://xli431.github.io/egooddball-benchmark/#suppliers)
 
