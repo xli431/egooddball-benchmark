@@ -1,0 +1,161 @@
+{
+  "clock_stride": null,
+  "draws": 1000,
+  "evaluation": {
+    "episodes": 20,
+    "eval_sha256": "ad4c027dc72f5b3aaf9c87866e73a473b72973790e7578b56044804d382b1767",
+    "lengths_sha256": "2f9e49c41d5d6fe83e828a8abca0d9c64833b30a9b22db8cd8dfa320e8e0d36e",
+    "synthetic": true,
+    "updates_sha256": "0deddc47cbb17d0e6c794c358c8d58124f54c0a1adbb555b941d06103fbb49d4"
+  },
+  "landmarks": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "pipeline": "paired-grid-max-strict",
+  "quantile": 0.95,
+  "quantile_method": "higher",
+  "seed": 42,
+  "sha256": "3d5ca82098aa91fa33b600d18fbc9247cc08c307ab463d157d2f9a63ae5390e5",
+  "synthetic": true,
+  "tasks": {
+    "toy/0": {
+      "ceiling": 1.0,
+      "dev_choice": null,
+      "full": {
+        "failure": 8,
+        "metrics": {
+          "clock": {
+            "bacc": 1.0,
+            "ci95": null,
+            "delta_bacc": 0.0,
+            "twa": 0.6333333333333333
+          },
+          "score_cue": {
+            "bacc": 0.7291666666666667,
+            "ci95": [
+              -0.5,
+              -0.0625
+            ],
+            "delta_bacc": -0.2708333333333333,
+            "twa": 0.625
+          },
+          "score_timer": {
+            "bacc": 1.0,
+            "ci95": [
+              0.0,
+              0.0
+            ],
+            "delta_bacc": 0.0,
+            "twa": 0.6333333333333333
+          }
+        },
+        "no_score_yet": 0,
+        "success": 6
+      },
+      "horizon": 16,
+      "landmarks": {
+        "0.25": {
+          "failure": 8,
+          "metrics": {
+            "clock": {
+              "bacc": 0.5,
+              "ci95": null,
+              "delta_bacc": 0.0
+            },
+            "score_cue": {
+              "bacc": 0.5,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "delta_bacc": 0.0
+            },
+            "score_timer": {
+              "bacc": 0.5,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "delta_bacc": 0.0
+            }
+          },
+          "no_score_yet": 0,
+          "reversals": [],
+          "step": 4,
+          "success": 6
+        },
+        "0.5": {
+          "failure": 8,
+          "metrics": {
+            "clock": {
+              "bacc": 0.5,
+              "ci95": null,
+              "delta_bacc": 0.0
+            },
+            "score_cue": {
+              "bacc": 0.7125,
+              "ci95": [
+                -0.037500000000000006,
+                0.4375
+              ],
+              "delta_bacc": 0.2125
+            },
+            "score_timer": {
+              "bacc": 0.5,
+              "ci95": [
+                0.0,
+                0.0
+              ],
+              "delta_bacc": 0.0
+            }
+          },
+          "no_score_yet": 0,
+          "reversals": [
+            [
+              "clock",
+              "score_cue"
+            ],
+            [
+              "score_cue",
+              "score_timer"
+            ]
+          ],
+          "step": 8,
+          "success": 5
+        },
+        "0.75": {
+          "failure": 8,
+          "metrics": {},
+          "no_score_yet": 0,
+          "reason": "Insufficient outcome support",
+          "step": 12,
+          "success": 0
+        }
+      },
+      "late_test_rows": 3,
+      "lengths": {
+        "failure": {
+          "at_max": 8,
+          "count": 8,
+          "mean": 16
+        },
+        "success": {
+          "at_max": 0,
+          "count": 6,
+          "mean": 9.833333333333334
+        }
+      },
+      "n_cal_success": 6,
+      "n_dev": 0,
+      "n_test": 14,
+      "thresholds": {
+        "clock": 8,
+        "score_cue": 0.1,
+        "score_timer": 8.0
+      }
+    }
+  },
+  "version": "0.3.2"
+}

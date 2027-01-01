@@ -8,15 +8,27 @@ Verified entries require independent score replay and a separate maintainer revi
 
 After policy evaluation, check whether the ranking of failure monitors survives a clock baseline. This offline tool uses recorded outcomes and score arrival times. All bundled trajectories and scores are synthetic. The demo illustrates an evaluation artifact and makes no performance claim about published detectors.
 
+## Run your first audit
+
+[Preview the synthetic report](https://xli431.github.io/egooddball-benchmark/first-run/audit_report.html) · [First-run guide](docs/first-run.md)
+
+Install from this checkout and run the offline example. No robot, GPU or Hugging Face account required.
+
+~~~sh
+python3 -m pip install .
+egooddball demo
+~~~
+
 ## After lerobot-eval
 
-Install once with `python3 -m pip install .` from this checkout. Keep your usual LeRobot evaluation command. If your logger records measured decision counts in run/lengths.csv, follow it with
+~~~sh
+lerobot-eval --policy.path="$POLICY" --env.type="$ENV_TYPE" --output_dir=run
+egooddball audit run
+~~~
 
-```sh
-egooddball audit --input run --lengths run/lengths.csv --output report
-```
+Use your configured simulation flags. The audit finds eval_info.json, lengths.csv and scores.csv or updates.csv in the run directory. Measured lengths enable a duration audit. Monitor comparisons require score arrivals and explicit calibration splits. Without measured lengths the basic audit writes a template. See [optional simulation capture and automation](docs/first-run.md) and [input formats](docs/posteval.md).
 
-The adapter reads run/eval_info.json. Without measured lengths, omit --lengths to generate a template. Add score logs for clock and landmark comparisons. [Input contract and latent forecast example](docs/posteval.md).
+Try both monitor comparison and figure export on a synthetic evaluation with egooddball audit examples/posteval. Open the HTML path printed by the CLI. Keep the adjacent SVG figures, JSON and LaTeX table together.
 
 ## Reproduce the page
 

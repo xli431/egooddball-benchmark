@@ -34,6 +34,16 @@ def generate(path):
                     observed=[x, 0],
                 )
                 traces.write(json.dumps(r) + "\n")
+    # Two invented signals with a common arrival grid.
+    with (path / "updates.csv").open("w", newline="") as updates:
+        w = csv.writer(updates, lineterminator="\n")
+        w.writerow(["task_group", "task_id", "episode_ix", "seed", "observed_step",
+                    "available_step", "score_timer", "score_cue"])
+        for line in (path / "latent.jsonl").read_text().splitlines():
+            trace = json.loads(line)
+            w.writerow([trace[k] for k in ("task_group", "task_id", "episode_ix", "seed",
+                                          "target_step", "available_step", "target_step")]
+                       + [trace["observed"][0]])
     data = dict(
         synthetic=True,
         per_task=[dict(task_group="toy", task_id=0, metrics=dict(per_episode=entries))],

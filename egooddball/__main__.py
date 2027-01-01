@@ -26,6 +26,36 @@ def staging_directory(out):
         staging.rename(out)
 
 
+def discover(args, parser):
+    if args.run and (args.command != "audit" or args.input):
+        parser.error("Use audit RUN or --input separately")
+    if args.require_metrics and args.command != "audit":
+        parser.error("--require-metrics applies to audit only")
+    if args.command == "audit" and not args.input:
+        root = args.run or Path(".")
+        if not (root / "eval_info.json").is_file():
+            parser.error(f"Expected {root / 'eval_info.json'}. Use --input FILE for a standalone audit.")
+        args.input = root
+        if not args.lengths and (root / "lengths.csv").is_file():
+            args.lengths = root / "lengths.csv"
+        if not args.scores and not args.latent:
+            found = [root / n for n in ("scores.csv", "updates.csv") if (root / n).is_file()]
+            if len(found) > 1:
+                parser.error("Both scores.csv and updates.csv found. Choose --scores FILE.")
+            if found:
+                args.scores = found[0]
+        if not args.output:
+            args.output = root / "egooddball-report"
+            i = 2
+            while args.output.exists():
+                args.output = root / f"egooddball-report-{i}"
+                i += 1
+        for key in ("input", "lengths", "scores", "latent"):
+            if getattr(args, key):
+                print(f"{key}: {getattr(args, key)}")
+    args.output = args.output or Path("audit-report")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Offline robot failure monitor audit")
     parser.add_argument("--version", action="version", version=__version__)
@@ -45,7 +75,9 @@ def main():
     parser.add_argument(
         "--scores", type=Path, help="LeRobot monitor arrivals in episode-local frames"
     )
-    parser.add_argument("--output", type=Path, default=Path("audit-report"))
+    parser.add_argument("run", nargs="?", type=Path, help="audit RUN discovers eval_info.json, lengths.csv and scores.csv or updates.csv")
+    parser.add_argument("--require-metrics", action="store_true", help="Exit 2 if only a template or unsupported full TEST metrics are available")
+    parser.add_argument("--output", type=Path)
     parser.add_argument("--landmarks", type=float, nargs="+", default=[0.25, 0.5, 0.75])
     parser.add_argument("--profiles", type=Path, help="Monitor comparison JSON")
     parser.add_argument("--quantile", type=float)
@@ -59,6 +91,7 @@ def main():
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--synthetic", action="store_true")
     args = parser.parse_args()
+    discover(args, parser)
     if args.command == "audit" and args.input and args.input.is_dir():
         args.input = args.input / "eval_info.json"
     post = (
@@ -125,6 +158,8 @@ def main():
                 print(
                     f"No metrics computed. Fill {out/'lengths.csv'} with actual decision counts and splits, then rerun with --lengths and a new output directory."
                 )
+                if args.require_metrics:
+                    parser.error("Template only. No measured episode lengths.")
                 return
             tasks, streams = loaded
             fingerprint = hashlib.sha256(
@@ -152,6 +187,10 @@ def main():
                 meta = json.loads(source.read_text(encoding="utf-8-sig"))
                 synthetic |= isinstance(meta, dict) and meta.get("synthetic") is True
             tasks, streams = read(source)
+        if post and args.scores and not streams:
+            raise ValueError("Expected score or score_NAME columns")
+        if args.profiles and args.require_metrics:
+            raise ValueError("Use benchmark.json for profile runs. --require-metrics is for the common pipeline.")
         if args.profiles:
             from .benchmark import benchmark
             from .page import render
@@ -210,7 +249,19 @@ def main():
             summary["evaluation" if post else "lerobot"] = manifest
         with staging_directory(out) as stage:
             write_report(stage, summary)
+        print("SYNTHETIC DEMO" if synthetic else "LOCAL AUDIT")
+        for task, result in summary["tasks"].items():
+            ceiling = result["ceiling"]
+            if ceiling is None:
+                print(f"{task}: insufficient TEST outcome support")
+                continue
+            print(f"{task}: best retrospective length-only bAcc {ceiling:.3f}")
+            for name, m in result.get("full", {}).get("metrics", {}).items():
+                delta = "" if name == "clock" else f" (vs clock {m['delta_bacc']:+.3f})"
+                print(f"  {name}: {m['bacc']:.3f}{delta}")
         print(out / "audit_report.html")
+        if args.require_metrics and any(r["ceiling"] is None for r in summary["tasks"].values()):
+            parser.error("At least one task has only one TEST outcome. See report.")
     except (OSError, ValueError, TypeError, KeyError, csv.Error, OverflowError) as exc:
         parser.error(str(exc))
 

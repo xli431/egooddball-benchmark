@@ -1,5 +1,7 @@
 # From a policy evaluation to an exposure audit
 
+For automatic file discovery, run egooddball audit RUN. See [the first-run guide](first-run.md). The explicit form below reads only the files you specify.
+
 Keep your existing LeRobot environment and policy flags. Point EgoOddball at the evaluation output directory containing eval_info.json. No robot, GPU or model calls are made by the audit.
 
 ```sh

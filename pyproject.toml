@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "egooddball"
-version = "0.3.1"
+version = "0.3.2"
 description = "Offline exposure audits for robot failure monitors"
 requires-python = ">=3.9"
 readme = "README.md"
@@ -15,6 +15,7 @@ parquet = ["pyarrow>=12"]
 robomind = ["h5py>=3.7"]
 
 [project.scripts]
+egooddball-eval = "egooddball.capture:main"
 egooddball = "egooddball.__main__:main"
 
 [tool.setuptools]

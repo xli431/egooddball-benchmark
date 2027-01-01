@@ -2,6 +2,7 @@
 """Self-contained report. Escape untrusted labels for each output format."""
 from html import escape as esc
 import json
+from .figures import figures
 
 
 def fmt(x):
@@ -54,12 +55,13 @@ def write_report(out, data):
         html.append(
             f'<p>LeRobot {meta["version"]} · {meta["episodes"]} episodes across all splits · {meta["fps"]} FPS · lengths in recorded frames</p>'
         )
+    html.append('<p><a href="paper_table.tex" download>LaTeX table</a> · <a href="audit_summary.json" download>Results JSON</a> · <a href="https://xli431.github.io/egooddball-benchmark/verified.html" rel="noreferrer">Independent review guide and leaderboard ↗</a></p>')
     table = [
         f"% {label} / EgoOddball. S/F = successes/failures. Descriptive estimates.",
-        r"\begin{tabular}{llrrrr}",
-        r"Task & Window & S/F & Method & bAcc & TWA \\ \hline",
+        r"\begin{tabular}{llrlrrrr}",
+        r"Task & Window & S/F & Method & bAcc & TWA & $\Delta$ & 95\% CI \\ \hline",
     ]
-    for task, r in data["tasks"].items():
+    for index, (task, r) in enumerate(data["tasks"].items(), 1):
         html.append(
             f'<section><small>TEST · {r["n_test"]} EPISODES · MAX LENGTH {r["horizon"]}</small><h2>{esc(task)}</h2>'
         )
@@ -74,9 +76,15 @@ def write_report(out, data):
                 f'<tr><td>{k}</td><td>{m["count"]}</td><td>{fmt(m["mean"])}</td><td>{m["at_max"]}</td></tr>'
             )
         html.append("</table>")
+        if r["ceiling"] is None:
+            html.append("<p>One outcome class is absent. Balanced accuracy cannot be estimated.</p>")
+        elif r["ceiling"] > .5:
+            html.append("<p>Duration can separate outcomes here. Compare a matched clock and inspect earlier decision windows before attributing the score to sensor evidence.</p>")
+        else:
+            html.append("<p>Waiting alone offers no gain above 0.500 under this one-sided length rule.</p>")
         if "full" not in r:
             table.append(
-                f'{tex(task)} & Full & {r["lengths"]["success"]["count"]}/{r["lengths"]["failure"]["count"]} & Ceiling & {fmt(r["ceiling"])} & -- '
+                f'{tex(task)} & Full & {r["lengths"]["success"]["count"]}/{r["lengths"]["failure"]["count"]} & Ceiling & {fmt(r["ceiling"])} & -- & -- & -- '
                 + r"\\"
             )
             html.append(
@@ -105,7 +113,7 @@ def write_report(out, data):
             if not cell["metrics"]:
                 html.append(f'<strong>Not estimable · {cell["reason"]}</strong>')
                 table.append(
-                    f"{tex(task)} & {window} & {support} & N/A & -- & -- " + r"\\"
+                    f"{tex(task)} & {window} & {support} & N/A & -- & -- & -- & -- " + r"\\"
                 )
                 continue
             html.append(
@@ -118,14 +126,15 @@ def write_report(out, data):
                     f'<tr><td>{esc(k)}</td><td><i style="background:{color};width:{100*m["bacc"]:.1f}px"></i>{fmt(m["bacc"])}</td><td>{fmt(m["delta_bacc"])}</td><td>{ci}</td><td>{fmt(m.get("twa"))}</td></tr>'
                 )
                 table.append(
-                    f'{tex(task)} & {window} & {support} & {tex(k)} & {fmt(m["bacc"])} & {fmt(m.get("twa"))} '
+                    f'{tex(task)} & {window} & {support} & {tex(k)} & {fmt(m["bacc"])} & {fmt(m.get("twa"))} & {fmt(m["delta_bacc"])} & {ci} '
                     + r"\\"
                 )
             html.append("</table>")
             for a, b in cell.get("reversals", []):
                 html.append(
-                    f"<p><strong>Order reversed vs full bAcc</strong> · {esc(a)} / {esc(b)}. The population changed.</p>"
+                    f"<p><strong>Order reversed vs full bAcc</strong> · {esc(a)} / {esc(b)}. Check survivor counts before interpreting this shift.</p>"
                 )
+        html.append(figures(out, index, task, r, data["synthetic"]))
         html.append("</section>")
     table.append(r"\end{tabular}")
     (out / "paper_table.tex").write_text(
