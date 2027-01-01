@@ -1,6 +1,6 @@
 <p align="center"><a href="https://huggingface.co/spaces/xli431/EgoOddball"><img src="docs/mark.svg" width="76" alt="Open EgoOddball on Hugging Face"></a></p>
 
-# EgoOddball Benchmark
+# EgoOddball — Evaluation & Data Quality for Robot Learning
 
 **See beyond the clock.** Compare robot failure monitors against a sensor-free timer. Review egocentric video to see whether hands, objects and key interactions are visible.
 
