@@ -1,0 +1,74 @@
+"""Exercise the bundled demo in an isolated headless Chrome profile."""
+import http.server
+import shutil
+import subprocess
+import sys
+import tempfile
+import threading
+from urllib.parse import unquote
+from pathlib import Path
+
+probe = """
+addEventListener('error',e=>document.title='FAIL '+e.message);
+window.addEventListener('load',async()=>{
+ try{
+  const get=id=>document.getElementById(id);
+  const check=(x,msg)=>{if(!x)throw Error(msg)};
+  const panel=id=>get(id).contentDocument;
+  const click=id=>get(id).click();
+  const nav=id=>document.querySelector('[data-view="'+id+'"]').click();
+  const wait=()=>new Promise(resolve=>setTimeout(resolve,100));
+  check(!get('visual').hidden,'Video QC not selected');
+  click('vqTry');
+  for(let i=0;i<120&&get('vqOut').hidden;i++)await wait();
+  check(!get('vqOut').hidden,get('vqStatus').textContent||'Scan did not finish');
+  get('iqActivity').value='Operation';get('iqActivity').onchange();
+  get('iqVisibility').value='Visible';get('iqVisibility').onchange();
+  click('sendCoverage');await wait();
+  const c=panel('visibility'),b=panel('suppliers');
+  check(!get('visibility').hidden,get('transferError').textContent||'Visibility did not open');
+  check(c.getElementById('all').textContent==='8.3%',c.getElementById('all').textContent);
+  c.querySelector('#output a').click();await wait();
+  check(!get('suppliers').hidden&&!b.getElementById('staged').hidden,'Did not stage');
+  b.getElementById('alias').value='Example';
+  b.getElementById('price').value='1';
+  b.getElementById('add').click();await wait();
+  check(b.getElementById('table').textContent.includes('3,600'),b.getElementById('error').textContent||'Missing cost');
+  nav('visual');check(get('iqVisibility').value==='Visible','Lost review');
+  nav('suppliers');check(!b.getElementById('results').hidden,'Lost comparison');
+  nav('csv');click('example');await wait();
+  nav('visual');nav('csv');check(get('result').textContent.length>0,'Lost monitor report');
+  nav('visual');window.scrollTo(0,0);
+  document.title='PASS '+innerWidth+' / '+document.documentElement.scrollWidth;
+ }catch(e){document.title='FAIL '+e.message}
+ new Image().src='/out/'+encodeURIComponent(document.title);
+});
+"""
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+    def do_GET(self):
+        if self.path.startswith('/out/'):
+            self.server.out=unquote(self.path[5:])
+            self.send_response(204)
+            self.end_headers()
+            done.set()
+        else:
+            super().do_GET()
+
+with tempfile.TemporaryDirectory() as tmp:
+    root=Path(tmp)/'docs'
+    shutil.copytree(Path(__file__).resolve().parents[1]/'docs',root)
+    page=root/'workspace.html'
+    src=page.read_text()
+    page.write_text(src.replace('<script src="workspace.js">','<script>'+probe+'</script><script src="workspace.js">'))
+    with http.server.ThreadingHTTPServer(('127.0.0.1',0),lambda *args: Handler(*args,directory=root)) as server:
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        done=threading.Event()
+        server.out='Timed out'
+        with subprocess.Popen([sys.argv[1],'--headless','--disable-background-networking','--no-first-run','--user-data-dir='+tmp+'/profile',f'--window-size={sys.argv[2] if len(sys.argv)>2 else 1200},980',f'http://127.0.0.1:{server.server_port}/workspace.html#visual'],stderr=subprocess.DEVNULL) as proc:
+            done.wait(22)
+            proc.terminate()
+        server.shutdown()
+        print(server.out)
+        if not server.out.startswith('PASS'):
+            sys.exit(1)

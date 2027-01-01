@@ -32,7 +32,7 @@ th,td{font-size:14px}td:first-child,th:first-child{max-width:180px}code{font-siz
 <p><strong>Paired review</strong> · Use the <a href="https://github.com/xli431/egooddball-benchmark/tree/main/review-kit">local review kit</a>. Select manifest.json and both completed A/B exports together. Only agreed clear operations count toward visible time.</p>
 <p>Optional for either method · Include matching candidates.json to flag possible interactions and occlusions. For validation, generate candidates before collecting labels and keep them hidden from reviewers.</p>
 <h3>2. Enter the price for the selected clips</h3>
-<div class="fields"><label>Supplier alias<input id="alias" placeholder="Supplier A" maxlength="40"></label>
+<p id="staged" role="status" hidden></p><div class="fields"><label>Supplier alias<input id="alias" placeholder="Supplier A" maxlength="40"></label>
 <label>Batch price<input type="number" id="price" step="any" min="0" placeholder="e.g. 150"></label>
 <label>Currency<input id="currency" value="USD" maxlength="3"></label></div>
 <label>Review files · JSON only, up to 20 MB per delivery<input type="file" id="files" accept=".json" multiple></label>

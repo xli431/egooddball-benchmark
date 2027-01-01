@@ -1,7 +1,27 @@
 'use strict';
 const get=id=>document.getElementById(id);
 const rows=[];
-let unit='',epoch=0;
+let unit='',epoch=0,staged=null;
+function unstage(){
+  staged=null;
+  get('staged').hidden=true;
+}
+function stageDelivery(data){
+  const check=analyzeDelivery(data,0);
+  if(rows.length&&(rows[0].entry.example!==check.entry.example||rows[0].entry.basis!==check.entry.basis)){
+    if(!confirm('Different review type or demo mode. Clear previous suppliers to continue?'))return false;
+    reset();
+  }
+  if((staged||get('files').files.length)&&!confirm('Replace the pending review?'))return false;
+  epoch++;
+  get('files').value='';
+  get('error').textContent='';
+  staged=data;
+  get('staged').hidden=false;
+  get('staged').textContent=(check.entry.example?'Synthetic sample':'Review snapshot')+' · '+check.keys.length+' clip(s) · '+number(check.entry.visibleSeconds)+' s visible. Enter an alias and batch price. Choosing a file replaces this snapshot.';
+  return true;
+}
+get('files').onchange=()=>{epoch++;unstage()};
 const number=n=>n===null?'N/A':n.toLocaleString('en-US',{maximumFractionDigits:3});
 const percent=n=>n===null?'N/A':(100*n).toFixed(1)+'%';
 function add(parent,tag,text){
@@ -69,7 +89,7 @@ function render(){
   });
 }
 function reset(){
-  epoch++;rows.length=0;unit='';
+  epoch++;unstage();rows.length=0;unit='';
   for(const id of ['files','alias','price'])get(id).value='';
   get('error').textContent='';
   render();
@@ -81,17 +101,17 @@ get('add').onclick=async()=>{
   try{
     const files=Array.from(get('files').files),alias=get('alias').value.trim(),currency=get('currency').value.trim().toUpperCase();
     const price=get('price').valueAsNumber;
-    requireValue(alias&&/^[A-Z]{3}$/.test(currency)&&files.length,'Enter an alias, a three-letter currency and select review files.');
+    requireValue(alias&&/^[A-Z]{3}$/.test(currency)&&(staged||files.length),'Enter an alias, a three-letter currency and select review files.');
     requireValue(!rows.some(r=>r.entry.alias.toLowerCase()===alias.toLowerCase()),'Use a distinct supplier alias.');
     requireValue(files.reduce((s,f)=>s+f.size,0)<=20000000,'Select at most 20 MB per delivery.');
-    const docs=await Promise.all(files.map(async f=>JSON.parse(await f.text())));
+    const docs=staged||await Promise.all(files.map(async f=>JSON.parse(await f.text())));
     if(ticket!==epoch)return;
     const r=analyzeDelivery(docs,price);
-    requireValue(!r.entry.example,'Use the synthetic demo separately. Import local reviews only.');
-    requireValue(!rows.length||(!rows[0].entry.example&&rows[0].entry.basis===r.entry.basis&&unit===currency),'Clear the workspace before changing currency, review method or demo mode.');
+    requireValue(staged||!r.entry.example,'Use the synthetic demo separately. Import local reviews only.');
+    requireValue(!rows.length||(rows[0].entry.example===r.entry.example&&rows[0].entry.basis===r.entry.basis&&unit===currency),'Clear the workspace before changing currency, review method or demo mode.');
     const existing=new Set(rows.flatMap(x=>x.keys));
     requireValue(!r.keys.some(k=>existing.has(k)),'A clip already appears in the comparison.');
-    r.entry.alias=alias;unit=currency;rows.push(r);
+    r.entry.alias=alias;unit=currency;rows.push(r);unstage();
     get('files').value=get('alias').value=get('price').value='';
     render();get('results').scrollIntoView();
   }catch(e){if(ticket===epoch)get('error').textContent=e.constructor===Error?e.message:'Invalid input. Check the review format.'}

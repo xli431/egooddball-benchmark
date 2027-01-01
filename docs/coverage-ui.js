@@ -3,10 +3,10 @@ const el=id=>document.getElementById(id);
 const time=n=>Number(n.toFixed(3))+' s';
 const pct=n=>n===null?'N/A':(n*100).toFixed(1)+'%';
 const colors=['#6333c9','#b797f7','#b04454','#758399','#c5782b','#e4ce96','#4b5266','#2b193f'];
-let report, revision=0;
+let report, reviewInputs, revision=0;
 function clear(){
   revision++;
-  report=null;
+  report=reviewInputs=null;
   el('files').value='';
   el('error').textContent='';
   el('output').hidden=true;
@@ -14,6 +14,7 @@ function clear(){
 }
 function display(data,names){
   report=summarize(data);
+  if(window!==window.parent)reviewInputs=data;
   const {totals,duration,clips,judged}=report;
   el('source').textContent=(report.example?'Synthetic example · Invented labels':'Imported reviews')+' · '+clips.length+(clips.length===1?' clip':' clips');
   el('all').textContent=pct(report.visibleRecordingShare);
@@ -73,3 +74,25 @@ el('download').onclick=()=>{
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),3000);
 };
+
+// Retain reports in memory only until this panel is cleared or replaced.
+function connectBuyer(transfer){
+  const next=document.querySelector('#output a[href="value.html"]');
+  next.removeAttribute('href');
+  next.setAttribute('role','button');
+  next.tabIndex=0;
+  next.style.cursor='pointer';
+  next.textContent='Use this review for pricing →';
+  next.onclick=()=>{
+    try{transfer(structuredClone(reviewInputs))}
+    catch(e){el('error').textContent=e.message}
+  };
+  next.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();next.click()}};
+}
+function receiveReview(data){
+  summarize(data);
+  if(report&&!confirm('Replace the visibility snapshot with the latest Video QC review?'))return false;
+  clear();
+  display(data,data.flatMap(d=>d.clips.map(c=>c.name)));
+  return true;
+}
