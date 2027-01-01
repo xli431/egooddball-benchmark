@@ -1,5 +1,9 @@
 # EgoOddball Benchmark
 
+[Verified leaderboard](https://xli431.github.io/egooddball-benchmark/verified.html) · [Submit a monitor](https://github.com/xli431/egooddball-benchmark/issues/new?template=monitor.yml) · [Independent review guide](docs/review.md) · [Interactive Space](https://huggingface.co/spaces/xli431/EgoOddball)
+
+Verified entries require independent score replay and a separate maintainer review. Published estimates and synthetic examples are outside this board.
+
 [Open the benchmark](https://xli431.github.io/egooddball-benchmark/) · [Method](docs/benchmark.md) · [LeRobot guide](docs/lerobot.md) · [Paper](https://arxiv.org/abs/2611.38981)
 
 After policy evaluation, check whether the ranking of failure monitors survives a clock baseline. This offline tool uses recorded outcomes and score arrival times. All bundled trajectories and scores are synthetic. The demo illustrates an evaluation artifact and makes no performance claim about published detectors.
