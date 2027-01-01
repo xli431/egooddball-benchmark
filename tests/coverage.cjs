@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict');
+const summarize=require('../docs/coverage.js');
+const item=(activity,visibility='Unrated')=>({activity,visibility});
+const clip=(id,duration,...rows)=>({sha256:id.repeat(64),duration,
+  seconds:rows.map((r,i)=>({...r,start:i,end:Math.min(i+1,duration)}))});
+const batch=(...clips)=>({version:'visual-0.7',source:'Local selection',clips});
+const a=clip('a',3.5,item('Operation','Visible'),item('Operation','Hidden'),item('Operation','Hidden'),item('Unrated'));
+const b=clip('b',1.5,item('Non-operation'),item('Operation','Partial'));
+const r=summarize([batch(a),batch(b)]);
+assert.equal(r.visibleRecordingShare,1/5);
+assert.equal(r.visibleJudgedShare,1/3.5);
+assert.equal(r.totals.Unrated,.5);
+assert.deepEqual(r.clips[0].ranges[1],{tag:'Hidden',start:1,end:3});
+assert.equal(summarize([batch(clip('f',1,item('Operation','Not applicable')))]).visibleJudgedShare,null);
+assert.throws(()=>summarize([batch(a,a)]),/Repeated/);
+assert.throws(()=>summarize([batch(a),{...batch(b),source:'Synthetic example'}]),/synthetic/);
+assert.throws(()=>summarize([batch({...a,duration:3.1})]),/grid/);
+assert.throws(()=>summarize([batch(clip('c',1,item('Unrated','Visible')))]),/label/);
+assert.throws(()=>summarize([batch(clip('c',1,item('Operation','Other')))]),/label/);
+assert(!JSON.stringify(r).includes(a.sha256));
+console.log('PASS coverage');

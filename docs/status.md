@@ -12,6 +12,7 @@ Website v1.0 introduces the five-task report preview, workflow navigation and [t
 | Verified leaderboard | [Public ledger](https://xli431.github.io/egooddball-benchmark/verified.html) | Requires independent score replay and maintainer review. See [review scope](review.md). |
 | Visual Data Quality 0.6 | Space | Sampled video checks support triage. Short problems can be missed. |
 | Interaction Quality 0.7 | Space | Human visibility review. Optional detector candidates require a local script. |
+| [Contact visibility report](https://xli431.github.io/egooddball-benchmark/coverage.html) | Website · Local processing | Summarizes visual-0.7 review intervals. Repeated clip hashes block aggregation. Different camera views add recording time even when simultaneous. Exported JSON omits filenames. Printed reports may include them. |
 | Task-Relevant Data Quality 0.8 | Private development pilot | Independent annotations and external validation pending. No automated usable-hours estimate is certified. |
 
 Use authorized recordings only. Keep private media and reports out of public issues. A duration difference alone cannot demonstrate visual reliance, timely warning or intervention benefit.

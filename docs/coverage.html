@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Contact visibility · EgoOddball</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css">
+<style>
+button{border:0;font:inherit;font-weight:650;cursor:pointer;color:#5926bc;background:transparent;padding:8px}
+input{max-width:100%}input::file-selector-button{font:inherit;padding:11px;border:1px solid #baa8df;border-radius:10px;background:#f5efff;cursor:pointer}
+section{padding:22px 0}#error{color:#94254a}.cards strong{font-size:clamp(26px,4vw,42px);letter-spacing:-.045em}
+#bars{display:flex;height:22px;border-radius:8px;overflow:hidden;margin:20px 0}
+#legend{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:15px}
+#legend i{display:inline-block;width:12px;height:12px;margin-right:6px}
+#files{font-size:15px}summary{padding:10px 0}details{border-top:1px solid #ebe5fa}
+@media print{header,.actions,#input,footer{display:none}.cards{grid-template-columns:repeat(3,1fr)}#bars,i{print-color-adjust:exact}article{break-inside:avoid}}
+</style></head><body>
+<header><a class="brand" href="./"><img width="44" height="44" src="mark.svg" alt="">EgoOddball</a>
+<nav><a href="./">Home</a><a href="https://github.com/xli431/egooddball-benchmark">GitHub ↗</a></nav>
+<a class="button" href="https://huggingface.co/spaces/xli431/EgoOddball">Hugging Face ↗</a></header>
+<main>
+<section id="input"><b>Egocentric video · Human review</b>
+<h2>How much contact can you see?</h2>
+<p>In the <a href="https://huggingface.co/spaces/xli431/EgoOddball">Space</a>, open Video QC, review interaction visibility and export visual.json. Select one or more reports below. No videos needed.</p>
+<div class="actions"><input id="files" type="file" multiple accept=".json" aria-label="Choose visual.json reports"><button id="demo" class="button">Try a synthetic example</button><button id="reset">Clear</button></div>
+<small>Processed in this tab only · 20 MB total · Use one report per clip. Distinct camera views count separately.</small>
+<div id="error" role="alert"></div></section>
+<section hidden id="output">
+<b id="source"></b><h2>Contact visibility</h2>
+<div class="cards" aria-live="polite">
+<article><span>Visible / recorded</span><strong id="all"></strong><div id="total"></div></article>
+<article><span>Visible / judged</span><strong id="rated"></strong><div id="judged"></div></article>
+<article><span>Unrated or unclear</span><strong id="pending"></strong><div>Kept in recorded time</div></article>
+</div>
+<div class="report">
+<h3>Recording breakdown</h3>
+<div id="bars" aria-hidden="true"></div><div id="legend"></div>
+<p>Judged time includes visible, partially visible and hidden contact during operations. Only fully visible contact counts in the numerator. Unrated and unclear time remains unknown.</p>
+<small>These are supplied review labels. This page cannot establish training value, detect contact automatically or certify a delivery. Do not extrapolate these clips to a larger purchase.</small>
+<div class="actions"><button class="button" id="download">Export summary JSON</button><button id="print">Print / Save PDF</button></div>
+</div>
+<div class="report"><h3>Review by clip</h3><p>Clips follow import order. Printed reports include clip names. JSON omits them. Expand to locate hidden or unreviewed intervals. Times are relative to each clip.</p><div id="list"></div></div>
+</section></main>
+<script src="coverage.js"></script><script src="coverage-ui.js"></script></body></html>

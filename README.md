@@ -16,6 +16,7 @@ On PushT, a sensor-free clock scored **0.971** balanced accuracy versus **0.712*
 | Compare failure monitors on the same rollouts | [Multi-model comparison](docs/benchmark.md) · [Synthetic ranking report](https://xli431.github.io/egooddball-benchmark/synthetic.html) |
 | Add a check after LeRobot policy evaluation | [LeRobot integration](docs/lerobot.md) · [Input formats](docs/posteval.md) |
 | Review egocentric video quality and delivery metadata | [Video QC and batch checks on Hugging Face](https://huggingface.co/spaces/xli431/EgoOddball) |
+| Summarize reviewed contact time across clips | [Local visibility report and synthetic demo](https://xli431.github.io/egooddball-benchmark/coverage.html) |
 | Submit a method for independent replay | [Leaderboard](https://xli431.github.io/egooddball-benchmark/verified.html) · [Submit](https://github.com/xli431/egooddball-benchmark/issues/new?template=monitor.yml) · [Review process](docs/review.md) |
 
 The Audit Kit evaluates recorded runs offline. Published estimates, synthetic walkthroughs and independently verified entries are separate. Video review supports human judgment. It cannot certify training value.
