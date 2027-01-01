@@ -111,3 +111,6 @@ html{scroll-padding-top:68px}
  .delivery small{font-size:11px}
  .delivery>span{font-size:13px}
 }
+#more .reading{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;padding:4px 8px;background:#f3eeff;border-radius:10px}
+#more .reading a{color:#50289e;font:600 13px/2 system-ui;text-decoration:none}
+#more .reading a:hover,#more .reading a:focus{text-decoration:underline}

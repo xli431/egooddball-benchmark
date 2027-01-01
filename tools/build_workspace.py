@@ -23,9 +23,10 @@ def patch(old, new):
 patch('<title>EgoOddball · Robot failure monitor audit</title>', '''<!-- Adapted from xli431/EgoOddball Space (Apache-2.0). Added workspace navigation and in-memory delivery review. See tools/build_workspace.py. -->
 <title>EgoOddball · Evaluation &amp; Data Quality for Robot Learning</title>
 <meta name="description" content="A shared review toolkit for egocentric data providers and buyers. Measure interaction visibility, check delivery requirements and compare robot failure monitors.">
+<link rel="canonical" href="https://xli431.github.io/egooddball-benchmark/">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src blob: data:; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">''')
-patch('<main><header>', '<link rel="stylesheet" href="workspace.css?v=delivery1"><main><header>')
+patch('<main><header>', '<link rel="stylesheet" href="workspace.css?v=articles1"><main><header>')
 patch('Robot data &amp; monitor audit</small></header>', '''<span>Evaluation &amp; Data Quality for Robot Learning</span></small>
 <div class="links"><a href="about.html" target="_blank" rel="noopener">About ↗</a><a href="https://huggingface.co/spaces/xli431/EgoOddball" target="_blank" rel="noopener">Hugging Face ↗</a></div></header>''')
 nav = page.split('<nav>',1)[1].split('</nav>',1)[0]
@@ -54,6 +55,8 @@ roles = ''.join([
 ])
 patch('<nav>'+nav+'</nav>', '<nav aria-label="Workspace">'+''.join(views[k] for k in primary)+
       '<details id="more"><summary>More ▾</summary><div class="menu">'
+      '<div class="reading"><a href="articles/what-is-egooddball.html" target="_blank" rel="noopener">What is EgoOddball? ↗</a>'
+      '<a href="articles/" target="_blank" rel="noopener">All articles ↗</a></div>'
       '<h3>Start with your role</h3>'+roles+
       '<h3>More tools</h3><div class="toolList">'+''.join(views[k] for k in extra)+
       '<button id="wipe">Reset all</button></div></div></details></nav>')

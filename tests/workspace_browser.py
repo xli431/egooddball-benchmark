@@ -32,6 +32,8 @@ window.addEventListener('load',async()=>{
     nav('bench');await wait();
   }
   trigger.click();await wait();
+  for(const href of ['articles/','articles/what-is-egooddball.html'])
+    check(exposed(more.querySelector('a[href="'+href+'"]')),'Hidden article link '+href);
   check(more.open&&exposed(more.querySelector('[data-view="robot"]')),'More tools clipped: '+getComputedStyle(more).overflow);
   for(const route of ['csv','visual','suppliers']){
     const btn=more.querySelector('[data-jump="'+route+'"]');

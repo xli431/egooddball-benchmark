@@ -2,7 +2,7 @@
 
 # EgoOddball — Evaluation & Data Quality for Robot Learning
 
-**See beyond the clock.**
+**See beyond the clock.** · [What is EgoOddball?](https://xli431.github.io/egooddball-benchmark/articles/what-is-egooddball.html) · [Articles](https://xli431.github.io/egooddball-benchmark/articles/)
 
 A shared evaluation and delivery inspection toolkit for egocentric data providers and buyers. Measure interaction visibility, compare data quality, and verify deliveries against agreed requirements.
 

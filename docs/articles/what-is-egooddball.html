@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What is EgoOddball? Egocentric data quality and robot failure monitor audits</title>
+<meta name="description" content="Five practical checks for egocentric video suppliers, robot data buyers and VLA teams. Compare visible interaction hours and audit robot failure monitors against elapsed time.">
+<link rel="canonical" href="https://xli431.github.io/egooddball-benchmark/articles/what-is-egooddball.html">
+<link rel="stylesheet" href="reading.css"><link rel="icon" href="../mark.svg">
+</head><body>
+<nav><a href="../"><img width="38" height="38" src="../mark.svg" alt="">EgoOddball</a><a href="./">Articles</a><a href="../">Open workspace →</a></nav>
+<main><article>
+<small>Robot learning · From data quality to deployment reliability</small>
+<h1>What is EgoOddball?</h1>
+<p>Of 1,000 hours of first-person video, how often can you see the hand make contact with the object? When a robot raises an alarm, could a timer have scored just as well?</p>
+<p>EgoOddball helps data providers and buyers inspect egocentric video deliveries against agreed requirements. Robot learning teams can use the same workspace to audit failure monitors on recorded rollouts.</p>
+<h2>Five questions to ask before you buy or deploy</h2>
+<table aria-label="Five ways to use EgoOddball">
+<thead><tr><th scope="col">Your team</th><th scope="col">Decision</th><th scope="col">Check in EgoOddball</th></tr></thead>
+<tbody>
+<tr><th scope="row">Data suppliers</th><td>Can the buyer verify what we captured?</td><td><a href="../#visual">Review video quality</a> and label contact visibility. Share disputed clips for independent review with permission.</td></tr>
+<tr><th scope="row">Data buyers</th><td>Which delivery costs less per visible hour?</td><td><a href="../#suppliers">Compare suppliers</a> under the same rubric. Report unresolved time separately.</td></tr>
+<tr><th scope="row">Robot learning teams</th><td>Did the monitor improve when the policy changed?</td><td><a href="../#robot">Start with LeRobot logs</a> and monitor scores. Check whether faster successes changed the time available for alarms.</td></tr>
+<tr><th scope="row">Vision-language-action (VLA) teams</th><td>Which monitor merits a deployment trial?</td><td><a href="../#csv">Audit scores against a clock</a> on matched rollouts. Check the margin over time alongside the ranking.</td></tr>
+<tr><th scope="row">Industrial robotics teams</th><td>Would we have time to intervene?</td><td><a href="../#bench">Explore alarm timing</a>. A site trial still needs failure onset labels, actual alert arrival times and response delays.</td></tr>
+</tbody></table>
+<h2>What does a visible hour cost?</h2>
+<p>Suppose two suppliers each deliver 1,000 hours, fully reviewed under one definition of visible contact. A $50,000 batch with 800 visible hours costs <strong>$62.50 per visible hour</strong>. A $40,000 batch with 500 visible hours costs <strong>$80</strong>. These figures are illustrative. With partial review, report sampling coverage before estimating a batch total.</p>
+<p>Repeated views of the same grasp may all be clear. To test training value, compare policies trained on equal amounts of data with the same compute budget and evaluate on unseen tasks or scenes. Visibility alone cannot establish that gain.</p>
+<h2>Why compare a monitor with a timer?</h2>
+<p>If a recording ends on success, failed trials may offer more chances to sound an alarm. In the <a href="https://arxiv.org/abs/2611.38981">EgoOddball study</a>, a sensor-free clock scored 0.971 balanced accuracy on PushT, compared with 0.712 for FIPER. That comparison concerns one task and metric. It cannot tell us whether acting on an alert would prevent a failure.</p>
+<p><a href="../#batch">Check a delivery</a> · <a href="../#csv">Audit a monitor</a> · <a href="../verified.html">Review benchmark evidence</a></p>
+</article></main></body></html>
