@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Dataset value & supplier comparison · EgoOddball</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css">
+<style>
+section{padding:22px 0}button,input{font:inherit}button{cursor:pointer;border:0;font-weight:650;color:#5926bc;background:transparent;padding:9px}
+label{display:block;font-weight:650;font-size:15px}input{display:block;max-width:100%;min-width:0;width:100%;margin:6px 0 10px;border:1px solid #d3c7ed;border-radius:10px;padding:10px;color:inherit;background:#fff}
+.fields{display:grid;grid-template-columns:2fr 2fr 1fr;gap:16px}#error{color:#922245}
+small{margin-top:10px}summary{padding:10px 0}h3{font-size:22px}.report{overflow-wrap:anywhere}
+th,td{font-size:14px}td:first-child,th:first-child{max-width:180px}code{font-size:.93em}
+@media(max-width:760px){.fields{display:block}h2{font-size:32px}}
+@media print{header,#setup,.actions,button{display:none}.report{box-shadow:none;padding:4px}.scroll{overflow:visible}th,td{font-size:10px;padding:3px}}
+</style></head><body>
+<header><a class="brand" href="./"><img src="mark.svg" alt="" width="44">EgoOddball</a>
+<nav><a href="coverage.html">Visibility</a><a href="https://github.com/xli431/egooddball-benchmark/tree/main/review-kit">Review kit ↗</a></nav>
+<a class="button" href="https://huggingface.co/spaces/xli431/EgoOddball">Hugging Face ↗</a></header>
+<main>
+<section><b>Egocentric data　/　Buyer workspace</b><h2>What does a visible hour cost?</h2>
+<p>Compare the price of fully visible interaction across reviewed deliveries. A visible hour measures camera coverage. Training value still depends on your task.</p>
+<div class="actions"><button class="button" id="demo">Try two synthetic suppliers</button><a href="#setup">Use my reviews ↓</a></div></section>
+<div id="results" hidden>
+<section class="report"><b id="scope"></b><h3>Supplier comparison</h3>
+<div class="scroll" id="table"></div>
+<small id="note"></small>
+<small>Cost per visible hour = price for these clips × 3,600 / fully visible seconds. N/A means no confirmed visible time. Unknown time stays in the recording denominator. Each camera contributes its own recording time.</small>
+<div class="actions"><button class="button" id="save">Export JSON</button><button id="print">Print / Save PDF</button><button id="reset">Clear all</button></div></section>
+<div id="details"></div></div>
+<section id="setup" class="report"><b>Add a delivery · Local only</b>
+<h3>1. Choose a consistent review method</h3>
+<p><strong>Video QC</strong> · Export visual.json after rating interaction visibility in the <a href="https://huggingface.co/spaces/xli431/EgoOddball">Space</a>. Select all reports for one supplier together.</p>
+<p><strong>Paired review</strong> · Use the <a href="https://github.com/xli431/egooddball-benchmark/tree/main/review-kit">local review kit</a>. Select manifest.json and both completed A/B exports together. Only agreed clear operations count toward visible time.</p>
+<p>Optional for either method · Include matching candidates.json to flag possible interactions and occlusions. For validation, generate candidates before collecting labels and keep them hidden from reviewers.</p>
+<h3>2. Enter the price for the selected clips</h3>
+<div class="fields"><label>Supplier alias<input id="alias" placeholder="Supplier A" maxlength="40"></label>
+<label>Batch price<input type="number" id="price" step="any" min="0" placeholder="e.g. 150"></label>
+<label>Currency<input id="currency" value="USD" maxlength="3"></label></div>
+<label>Review files · JSON only, up to 20 MB per delivery<input type="file" id="files" accept=".json" multiple></label>
+<small>Use comparable tasks, camera setups and sampling rules. Do not enter the price of an entire purchase for a reviewed subset. Clear the synthetic example before importing your own files.</small>
+<div class="actions"><button id="add" class="button">Add to comparison ↑</button><button id="clear">Clear workspace</button></div>
+<p id="error" role="alert"></p>
+<small>Nothing is uploaded. Export before leaving. Supplier aliases appear in reports. Video files, clip names and reviewer labels are excluded from the export, which includes derived intervals and conflicts.</small>
+</section>
+<section><b>Experimental signals</b><p>At 1 Hz, overlapping hand and target boxes flag a possible interaction. A missing target with a detected hand between two overlaps flags a possible occlusion. Missed detections and motion can cause either signal. These flags never change prices or manual labels.</p></section></main>
+<script src="coverage.js"></script><script src="value.js"></script><script src="value-ui.js"></script></body></html>

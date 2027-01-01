@@ -1,0 +1,35 @@
+const assert=require('node:assert/strict');
+const {analyzeDelivery,contactFlags}=require('../docs/value.js');
+const sha256='d'.repeat(64),id='e'.repeat(64),duration=4;
+const manifest={id,protocol:'TQ-0.8-dev1',clips:{[sha256]:duration}};
+const review=reviewer=>({id,reviewer,labels:Object.fromEntries(['Clear','Hidden','Clear','Out'].map((view,i)=>[sha256+'/'+i,{
+  hand:'Yes',target:i===1?'No':'Yes',view,operation:'Yes'
+}]))});
+const a=review('A'),b=review('B');
+b.labels[sha256+'/2'].view='Out';
+const box=[0,0,.4,.4];
+const frames=[0,1,2,3].map(t=>({t,hands:[box],target:t===1?null:{box}}));
+const pred={version:'iq-candidates-0.7',sampleHz:1,clips:[{frames,sha256,duration}]};
+const {entry:r}=analyzeDelivery([pred,manifest,b,a],2);
+assert.equal(r.costPerVisibleHour,7200);
+assert.equal(r.visibleShare,.25);
+assert.equal(r.unresolvedSeconds,1);
+assert.equal(r.metrics.hidden.tp,1);
+assert.equal(r.metrics.hidden.excluded,1);
+assert.equal(r.metrics.target.accuracy,1);
+assert.equal(r.metrics.interaction.fn,1);
+assert.equal(r.conflicts.length,1);
+assert(!JSON.stringify(r).includes(sha256));
+assert.equal(analyzeDelivery([manifest,b,a],2).entry.costPerVisibleHour,r.costPerVisibleHour);
+assert.throws(()=>analyzeDelivery([manifest,a,a],1));
+assert.throws(()=>analyzeDelivery([manifest,b,{...a,id:'bad'}],2));
+assert.throws(()=>analyzeDelivery([manifest,b,a],-1));
+assert.throws(()=>contactFlags(frames,3));
+const clip={sha256,duration:0.25,seconds:[{start:0,end:.25,activity:'Unrated',visibility:'Unrated'}]};
+const doc={version:'visual-0.7',clips:[clip]};
+assert.equal(analyzeDelivery([doc],1).entry.costPerVisibleHour,null);
+const sparse={...doc,clips:[{...clip,candidates:frames}]};
+assert.equal(analyzeDelivery([sparse],1).entry.skipped,1);
+assert.throws(()=>analyzeDelivery([doc,doc],1));
+assert.throws(()=>analyzeDelivery([doc,pred],1));
+console.log('PASS paired, coverage, costs, flags and invalid inputs');

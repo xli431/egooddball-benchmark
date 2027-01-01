@@ -1,0 +1,64 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; media-src data:">
+<title>EgoOddball · Independent review</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;color:#241640;margin:4% auto;padding:0 3%;max-width:1150px;background:linear-gradient(130deg,#eee7ff,#fafaff 55%,#f1eeff);min-height:95vh}
+section,aside{background:#ffffffd9;border:1px solid white;box-shadow:0 10px 35px #37147e0c;border-radius:22px;padding:20px}
+main{display:grid;grid-template-columns:1.12fr 1fr;gap:18px;margin:16px 0}video,img{width:100%;display:block;background:#161227;border-radius:12px;margin:8px 0}
+b,h3{color:#6330b6}h1,h3,p{margin:6px 0}button,label{display:inline-block;border-radius:10px;font:inherit;font-weight:550;border:1px solid #dcd2ef;background:white;padding:7px 12px;margin:3px 2px;color:inherit;cursor:pointer}
+button:hover,label:hover{border-color:#763add}label:has(:checked),.primary{background:#6532c1;color:white}label:focus-within{outline:2px solid #9781ec}input{accent-color:#6230ba}small{color:#574c6d}progress{width:100%;accent-color:#7641dd}footer{display:flex;flex-wrap:wrap;gap:6px}button:disabled{opacity:.42}fieldset{border:0;padding:5px 0;margin:0}legend{font-weight:600} @media(max-width:800px){main{display:block}aside{margin-top:12px}}
+</style>
+<b id=brand></b><h1 id=task></h1><div id=status></div><progress id=bar></progress>
+<main><section><h3>01　First frame</h3><img id=still alt="First frame of selected second">
+<small>Use the still for presence. A discernible part counts. Count any human hand and only the specified target.</small>
+<h3>02　One second of context</h3><video muted playsinline id=clip></video>
+<button id=replay>↻ Replay second</button><button id=slow>½ speed</button><button id=pause>Pause</button><div id=msg role=alert></div>
+</section><aside><div id=form></div>
+<small>Operation means purposeful manipulation of the target, including a clear grasp attempt. Idle time and unrelated motion count as No. For an operation, judge whether the relevant hand, target and interaction site are simultaneously clear for more than half the second. Use Hidden for obstruction, Out for framing, Poor for image quality and Unknown for ambiguity. Never infer contact from proximity.</small></aside></main>
+<footer><button id=prev>← Back</button><button id=next class=primary>Save & next →</button><button id=gap>Next unfinished</button><button id=save>Export progress</button><button id=resume>Resume file</button><input hidden id=file type=file accept=".json"></footer>
+<p><small>Local only · Export before closing. Review independently. Keep this page private, it contains video.</small></p>
+<script>
+const packet=/*PACKET*/null, {manifest:m,reviewer,keys,media}=packet,$=x=>document.getElementById(x)
+const rows=keys.flatMap(k=>media[k].frames.map((_,i)=>[k,i])),opts=['Yes','No','Unknown'],fields={hand:opts,target:opts,operation:opts,view:['Clear','Hidden','Out','Poor','Unknown']},titles=['Hand present in still?','Target present in still?','Operation for most of this second?','Interaction view during operation']
+let labels={},pos=0,active='',end=0
+const v=$('clip'),id=()=>rows[pos].join('/'),done=a=>a&&['hand','target','operation'].every(f=>opts.includes(a[f]))&&(a.operation==='Yes'?fields.view.includes(a.view):a.view==='NA')
+$('brand').textContent='◷  EgoOddball    /    Independent review '+reviewer+'    ·    '+m.protocol
+$('task').textContent=m.task
+function draw(){
+ const [k,t]=rows[pos],a=(labels[id()]||={}),form=$('form')
+ form.replaceChildren()
+ Object.keys(fields).forEach((f,j)=>{
+ if(f==='view'&&a.operation!=='Yes')return
+ const box=document.createElement('fieldset')
+ box.innerHTML='<legend>'+titles[j]+'</legend>'
+ for(const x of fields[f]){
+ const l=document.createElement('label'),b=document.createElement('input')
+ b.type='radio';b.name=f;b.checked=a[f]===x
+ b.onchange=()=>{a[f]=x;if(f==='operation')a.view=x==='Yes'?null:'NA';draw()}
+ l.append(b,x);box.append(l)
+ }
+ form.append(box)
+ })
+ const n=rows.filter(r=>done(labels[r.join('/')])).length
+ $('bar').max=rows.length;$('bar').value=n
+ $('status').textContent='Clip '+(keys.indexOf(k)+1)+' / '+keys.length+'　·　'+t+'–'+(t+1)+' s　·　'+n+' of '+rows.length+' complete'
+ $('prev').disabled=!pos;$('next').disabled=!done(a);$('next').textContent=pos===rows.length-1?'Finish & export':'Save & next →'
+ $('save').textContent=n===rows.length?'Export final':'Export progress'
+}
+function show(){
+ v.pause();const [k,t]=rows[pos]
+ if(active!==k){active=k;v.src='data:video/mp4;base64,'+media[k].video}
+ $('still').src='data:image/jpeg;base64,'+media[k].frames[t]
+ v.currentTime=t;end=t+1;$('msg').textContent='';draw()
+}
+function play(rate){v.pause();v.currentTime=end-1;v.playbackRate=rate;v.play().catch(()=>{$('msg').textContent='Playback unavailable. Check MP4 support before rating.'})}
+function tick(){if(v.currentTime>=end)v.pause();if(!v.paused)requestAnimationFrame(tick)}
+v.onplay=tick;$('pause').onclick=()=>v.pause();$('slow').onclick=()=>play(.5);$('replay').onclick=()=>play(1)
+$('prev').onclick=()=>{pos--;show()}
+$('gap').onclick=()=>{const i=rows.findIndex(r=>!done(labels[r.join('/')]));if(i>=0){pos=i;show()}}
+$('next').onclick=()=>{if(pos+1===rows.length){$('gap').click();if($('bar').value===rows.length)$('save').click()}else{pos++;show()}}
+$('save').onclick=()=>{const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify({id:m.id,reviewer,labels})],{type:'application/json'}));link.download=m.id.slice(0,8)+'-'+reviewer+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)}
+$('resume').onclick=()=>$('file').click()
+$('file').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());if(x.id!==m.id||x.reviewer!==reviewer||!x.labels)throw Error();if(!confirm('Replace current answers with this saved progress?'))return;labels=x.labels;show();$('gap').click()}catch{$('msg').textContent='Select a progress file for this reviewer and packet.'}}
+show()
+</script></html>

@@ -1,0 +1,7 @@
+*
+!.gitignore
+!README.md
+!prepare.py
+!review.html
+!detect_iq.py
+!requirements-iq.txt

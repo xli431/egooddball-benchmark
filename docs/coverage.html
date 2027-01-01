@@ -14,7 +14,7 @@ section{padding:22px 0}#error{color:#94254a}.cards strong{font-size:clamp(26px,4
 @media print{header,.actions,#input,footer{display:none}.cards{grid-template-columns:repeat(3,1fr)}#bars,i{print-color-adjust:exact}article{break-inside:avoid}}
 </style></head><body>
 <header><a class="brand" href="./"><img width="44" height="44" src="mark.svg" alt="">EgoOddball</a>
-<nav><a href="./">Home</a><a href="https://github.com/xli431/egooddball-benchmark">GitHub ↗</a></nav>
+<nav><a href="./">Home</a><a href="value.html">Compare deliveries</a><a href="https://github.com/xli431/egooddball-benchmark">GitHub ↗</a></nav>
 <a class="button" href="https://huggingface.co/spaces/xli431/EgoOddball">Hugging Face ↗</a></header>
 <main>
 <section id="input"><b>Egocentric video · Human review</b>
@@ -35,7 +35,7 @@ section{padding:22px 0}#error{color:#94254a}.cards strong{font-size:clamp(26px,4
 <div id="bars" aria-hidden="true"></div><div id="legend"></div>
 <p>Judged time includes visible, partially visible and hidden contact during operations. Only fully visible contact counts in the numerator. Unrated and unclear time remains unknown.</p>
 <small>These are supplied review labels. This page cannot establish training value, detect contact automatically or certify a delivery. Do not extrapolate these clips to a larger purchase.</small>
-<div class="actions"><button class="button" id="download">Export summary JSON</button><button id="print">Print / Save PDF</button></div>
+<div class="actions"><button class="button" id="download">Export summary JSON</button><button id="print">Print / Save PDF</button><a href="value.html">Use original visual.json for costs →</a></div>
 </div>
 <div class="report"><h3>Review by clip</h3><p>Clips follow import order. Printed reports include clip names. JSON omits them. Expand to locate hidden or unreviewed intervals. Times are relative to each clip.</p><div id="list"></div></div>
 </section></main>
