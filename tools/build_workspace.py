@@ -21,25 +21,60 @@ def patch(old, new):
     page = page.replace(old, new)
 
 patch('<title>EgoOddball · Robot failure monitor audit</title>', '''<!-- Adapted from xli431/EgoOddball Space (Apache-2.0). Added workspace navigation and in-memory delivery review. See tools/build_workspace.py. -->
-<title>EgoOddball · Audit workspace</title>
+<title>EgoOddball · Evaluation &amp; Data Quality for Robot Learning</title>
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src blob: data:; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">''')
 patch('<main><header>', '<link rel="stylesheet" href="workspace.css"><main><header>')
-patch('Robot data &amp; monitor audit</small></header>', '''Audit workspace</small><a href="./" target="_blank" rel="noopener">Home ↗</a></header>
-<div id="route"><span>Video QC → Visibility → Suppliers · Local snapshots stay in this tab. Export before leaving.</span><button id="wipe">Reset all</button></div>''')
+patch('Robot data &amp; monitor audit</small></header>', '''<span>Evaluation &amp; Data Quality for Robot Learning</span></small>
+<div class="links"><a href="about.html" target="_blank" rel="noopener">About ↗</a><a href="https://huggingface.co/spaces/xli431/EgoOddball" target="_blank" rel="noopener">Hugging Face ↗</a></div></header>''')
 nav = page.split('<nav>',1)[1].split('</nav>',1)[0]
 buttons = dict(re.findall(r'(<button data-view="([^"]+)".*?</button>)',nav))
 views = {v:k for k,v in buttons.items()}
 views['visibility']='<button data-view="visibility"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0"/></svg>Visibility</button>'
 views['suppliers']='<button data-view="suppliers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M10 10v9"/></svg>Suppliers</button>'
-order = 'visual visibility suppliers batch bench csv robot demo review'.split()
-assert set(order)==set(views)
-patch(nav,''.join(views[k] for k in order))
+primary = 'bench csv visual suppliers'.split()
+extra = 'robot visibility batch demo review'.split()
+assert set(primary+extra)==set(views)
+views['bench']=views['bench'].replace('Benchmark','Overview')
+views['csv']=views['csv'].replace('Audit your CSV','Monitor audit')
+patch('<nav>'+nav+'</nav>', '<nav aria-label="Workspace">'+''.join(views[k] for k in primary)+
+      '<details id="more"><summary>More ▾</summary><div>'+''.join(views[k] for k in extra)+
+      '<button id="wipe">Reset all</button></div></details></nav>')
+start=page.index('<div class="intro">',page.index('<article id="bench"'))
+end=page.index('<div class="grasp">',start)
+intro=page[start:end]
+paths=intro[intro.index('<div class="paths">'):intro.index('<div class="hero">')]
+paths=paths.replace('Check my recordings →','Check episode mix →').replace('Inspect a sample →','Inspect episode lengths →')
+patch(intro,'''<div class="lead"><div><h1>See beyond the clock.</h1>
+<p>Same grasps, same alarm. Switch to <strong>Fixed length</strong> to see what timing alone can earn.</p></div>
+<button class="primary" id="guided">Try guided audit →</button></div>
+<div class="hero"><div>''')
+patch('Synthetic grasp · Schematic','Synthetic grasp')
+patch('White line = replay position. Gold clock = alarm. Switch the recording rule to compare the same grasps.', 'White line · playback &nbsp; / &nbsp; Gold clock · alarm')
+patch('<div class="line"><h3>From logs to a decision</h3>', '''<div class="quick" aria-label="Start with your data">
+<button id="startCSV"><b>Audit CSV →</b><span>Check monitor scores</span></button>
+<button id="startRobot"><b>LeRobot →</b><span>Inspect evaluation logs</span></button>
+<button id="scanDemo"><b>Try Video QC →</b><span>Scan a 12 s sample</span></button>
+<button id="costDemo"><b>Compare suppliers →</b><span>Try two sample prices</span></button>
+</div>
+<div class="line"><h3>From logs to a decision</h3>''')
+patch('<details class="benefits">','<details class="extras"><summary>Explore episode metadata by role</summary>'+paths+'</details><details class="benefits">')
+patch('<h2>Audit your own monitor</h2>', '<div class="line"><h2>Audit your monitor</h2><button data-jump="robot">Use LeRobot logs →</button></div>')
+i=page.index('<section id="iqStart">')
+j=page.index('<section id="vqInputs">',i)
+optional=page[i:j]
+patch(optional,'')
+patch('<div id="vqOut" hidden>',optional+'<div id="vqOut" hidden>')
+patch('<div class="intro"><small>Interaction quality · v0.7 · Local only</small>', '<div class="intro"><small>1 · Scan &nbsp; / &nbsp; 2 · Rate &nbsp; / &nbsp; 3 · Check coverage or cost</small>')
+patch("by('iqRange').textContent=stamp(x.start)", '''const batch=iqStats(report.clips.flatMap(c=>c.seconds));
+  const pending=report.clips.flatMap(c=>c.seconds).reduce((n,z)=>n+((z.activity==='Unrated'||(z.activity==='Operation'&&z.visibility==='Unrated'))?z.end-z.start:0),0);
+  by('liveStats').textContent='All clips  ·  '+showTime(batch.visible)+' visible  /  '+showTime(batch.hidden)+' hidden  /  '+showTime(pending)+' left to rate';
+  by('iqRange').textContent=stamp(x.start)''')
 patch('<div id="tools"></div>', '''<div id="tools"></div>
 <iframe class="panel" id="visibility" hidden title="Contact visibility report" src="coverage.html"></iframe>
 <iframe class="panel" id="suppliers" hidden title="Compare supplier costs" src="value.html"></iframe>''')
 patch('<h3 id="vqHeading" tabindex="-1">Review clips</h3>', '''<h3 id="vqHeading" tabindex="-1">Review clips</h3>
-<div class="actions"><button class="primary" id="sendCoverage">View visibility →</button><button id="sendBuyer">Send to suppliers →</button></div>
+<div class="liveRow"><b id="liveStats" role="status"></b><button id="sendCoverage">View visibility →</button><button class="primary" id="sendBuyer">Price this batch →</button></div>
 <small>Rate each second below, then send a snapshot. Resend after editing. Clearing this panel leaves sent copies in place.</small><div id="transferError" role="alert"></div>''')
 patch('<script id="kit">','<script src="workspace.js"></script><script id="kit">')
 patch('function setupVisual(){','let readQC;\nfunction setupVisual(){')
@@ -48,9 +83,17 @@ patch('let job=null,report=null,active=null,until=null;', '''let job=null,report
 patch(' const views=[...document.querySelectorAll(\'[data-view]\')];', ''' const views=[...document.querySelectorAll('[data-view]')];
  let lastAudit=null;''')
 patch('clearReport();for(let b of views)', '''if(['csv','robot','review'].includes(v)&&v!==lastAudit){clearReport();lastAudit=v}
+  document.getElementById('more').open=false;
+  const secondary=document.querySelector('#more [data-view="'+v+'"]');
+  document.querySelector('#more summary').textContent=(secondary?.textContent.trim()||'More')+' ▾';
   if(by(v)?.resizePanel)requestAnimationFrame(by(v).resizePanel);
   for(let b of views)''')
 patch("if(!input.closest('#batch'))input.onchange=clearReport", "if(input.closest('#csv,#robot,#review'))input.onchange=clearReport")
+patch('for(let b of views)b.onclick=()=>select(b.dataset.view);', '''for(let b of views)b.onclick=()=>{
+   select(b.dataset.view);
+   if(b.closest('details'))by('more').querySelector('summary').focus({preventScroll:true});
+   window.scrollTo(0,0);
+  };''')
 patch('setupBrief();setupBatch();setupVisual();','''setupBrief();setupBatch();setupVisual();
  workspace(select,()=>readQC());''')
-Path(__file__).resolve().parents[1].joinpath('docs/workspace.html').write_text("\n".join(line.rstrip() for line in page.splitlines())+"\n")
+Path(__file__).resolve().parents[1].joinpath('docs/index.html').write_text("\n".join(line.rstrip() for line in page.splitlines())+"\n")

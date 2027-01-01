@@ -4,9 +4,9 @@
 
 **See beyond the clock.** Compare robot failure monitors against a sensor-free timer. Review egocentric video to see whether hands, objects and key interactions are visible.
 
-**[Open the all-in-one workspace →](https://xli431.github.io/egooddball-benchmark/workspace.html#visual)**
+**[Open the all-in-one workspace →](https://xli431.github.io/egooddball-benchmark/)**
 
-Try **Video QC → Run sample → rate a second → View visibility → Use this review for pricing**. Send a fresh snapshot after edits. All processing stays in your tab. Export before reloading. [Monitor audit](https://xli431.github.io/egooddball-benchmark/workspace.html#csv) · [Compare suppliers](https://xli431.github.io/egooddball-benchmark/workspace.html#suppliers)
+Choose **Try Video QC** on the overview, rate a second and select **Price this batch**. The visible time updates as you review. Send a fresh snapshot after edits. All processing stays in your tab. Export before reloading. [Monitor audit](https://xli431.github.io/egooddball-benchmark/#csv) · [Compare suppliers](https://xli431.github.io/egooddball-benchmark/#suppliers)
 
 [![Try EgoOddball on Hugging Face](https://img.shields.io/badge/Hugging%20Face-Open%20interactive%20Space-6838CA?style=for-the-badge&logo=huggingface)](https://huggingface.co/spaces/xli431/EgoOddball)
 

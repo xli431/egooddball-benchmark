@@ -18,12 +18,19 @@ window.addEventListener('load',async()=>{
   const click=id=>get(id).click();
   const nav=id=>document.querySelector('[data-view="'+id+'"]').click();
   const wait=()=>new Promise(resolve=>setTimeout(resolve,100));
-  check(!get('visual').hidden,'Video QC not selected');
-  click('vqTry');
+  check(!get('bench').hidden&&get('pair').offsetWidth,'Missing overview');
+  click('fixed');check(get('toyMetric').textContent==='0.50','Fixed length');
+  click('early');check(get('toyMetric').textContent==='1.00','Early stop');
+  click('costDemo');await wait();
+  check(panel('suppliers').getElementById('table').textContent.includes('288'),'Sample prices missing');
+  panel('suppliers').getElementById('clear').click();
+  nav('bench');
+  click('scanDemo');check(!get('visual').hidden,'Video QC not selected');
   for(let i=0;i<120&&get('vqOut').hidden;i++)await wait();
   check(!get('vqOut').hidden,get('vqStatus').textContent||'Scan did not finish');
   get('iqActivity').value='Operation';get('iqActivity').onchange();
   get('iqVisibility').value='Visible';get('iqVisibility').onchange();
+  check(get('liveStats').textContent.includes('1 s visible'),'Live totals');
   click('sendCoverage');await wait();
   const c=panel('visibility'),b=panel('suppliers');
   check(!get('visibility').hidden,get('transferError').textContent||'Visibility did not open');
@@ -38,6 +45,8 @@ window.addEventListener('load',async()=>{
   nav('suppliers');check(!b.getElementById('results').hidden,'Lost comparison');
   nav('csv');click('example');await wait();
   nav('visual');nav('csv');check(get('result').textContent.length>0,'Lost monitor report');
+  get('more').open=true;nav('batch');check(!get('batch').hidden&&!get('more').open,'Menu');
+  location.hash='results';await wait();check(!get('fiper').hidden&&!get('bench').hidden,'Legacy results');
   nav('visual');window.scrollTo(0,0);
   document.title='PASS '+innerWidth+' / '+document.documentElement.scrollWidth;
  }catch(e){document.title='FAIL '+e.message}
@@ -58,14 +67,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 with tempfile.TemporaryDirectory() as tmp:
     root=Path(tmp)/'docs'
     shutil.copytree(Path(__file__).resolve().parents[1]/'docs',root)
-    page=root/'workspace.html'
+    page=root/'index.html'
     src=page.read_text()
     page.write_text(src.replace('<script src="workspace.js">','<script>'+probe+'</script><script src="workspace.js">'))
     with http.server.ThreadingHTTPServer(('127.0.0.1',0),lambda *args: Handler(*args,directory=root)) as server:
         threading.Thread(target=server.serve_forever,daemon=True).start()
         done=threading.Event()
         server.out='Timed out'
-        with subprocess.Popen([sys.argv[1],'--headless','--disable-background-networking','--no-first-run','--user-data-dir='+tmp+'/profile',f'--window-size={sys.argv[2] if len(sys.argv)>2 else 1200},980',f'http://127.0.0.1:{server.server_port}/workspace.html#visual'],stderr=subprocess.DEVNULL) as proc:
+        with subprocess.Popen([sys.argv[1],'--headless','--disable-background-networking','--no-first-run','--user-data-dir='+tmp+'/profile',f'--window-size={sys.argv[2] if len(sys.argv)>2 else 1200},980',f'http://127.0.0.1:{server.server_port}/'],stderr=subprocess.DEVNULL) as proc:
             done.wait(22)
             proc.terminate()
         server.shutdown()

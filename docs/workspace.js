@@ -7,7 +7,7 @@ function workspace(selectView,readQC){
   const message=text=>{find('transferError').textContent=text};
   function open(id){
     selectView(id);
-    nav.scrollIntoView({block:'start'});
+    window.scrollTo(0,0);
   }
   function transfer(data){
     const buyer=find('suppliers').contentWindow;
@@ -56,9 +56,34 @@ function workspace(selectView,readQC){
   find('wipe').onclick=()=>{
     if(confirm('Discard all unsaved work in every panel and reload?'))location.reload();
   };
+  const extra=find('more');
+  document.addEventListener('click',e=>{if(!extra.contains(e.target))extra.open=false});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&extra.open){extra.open=false;extra.querySelector('summary').focus()}
+  });
+  for(const btn of document.querySelectorAll('[data-jump]'))btn.onclick=()=>open(btn.dataset.jump);
+  find('scanDemo').onclick=()=>{
+    open('visual');
+    if(!readQC()&&find('vqCancel').disabled&&!find('vqFiles').files.length)find('vqTry').click();
+    else if(readQC())find('vqOut').scrollIntoView();
+  };
+  find('costDemo').onclick=()=>{
+    open('suppliers');
+    const doc=find('suppliers').contentDocument;
+    if(doc?.getElementById('results')?.hidden&&doc.getElementById('staged').hidden&&
+        !doc.getElementById('alias').value&&!doc.getElementById('files').files.length&&!doc.getElementById('price').value)
+      doc.getElementById('demo').click();
+  };
   const go=()=>{
     const id=location.hash.slice(1);
-    if(Array.from(nav.querySelectorAll('[data-view]')).some(b=>b.dataset.view===id))selectView(id);
+    if(id==='results'){
+      selectView('bench');
+      document.querySelector('[data-set="fiper"]').click();
+      document.querySelector('.modes').scrollIntoView();
+      return;
+    }
+    if(id==='start'){location.replace('about.html#start');return}
+    if(Array.from(nav.querySelectorAll('[data-view]')).some(b=>b.dataset.view===id))open(id);
   };
   window.addEventListener('hashchange',go);
   go();

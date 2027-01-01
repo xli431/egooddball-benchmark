@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EgoOddball — Evaluation &amp; Data Quality for Robot Learning</title>
+<meta name="description" content="Compare robot failure monitors after LeRobot evaluation. Run a multi-model audit on recorded scores or review egocentric video quality in Hugging Face Spaces.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css">
+</head><body>
+<header><a class="brand" href="./"><img width="44" height="44" src="mark.svg" alt="">EgoOddball</a>
+<nav><a href="#results">Results</a><a href="./#visual">Workspace</a><a href="verified.html">Leaderboard</a><a href="https://arxiv.org/abs/2611.38981">Paper ↗</a><a href="https://github.com/xli431/egooddball-benchmark">GitHub ↗</a></nav>
+<a class="button" href="https://huggingface.co/spaces/xli431/EgoOddball">Hugging Face ↗</a></header>
+<main>
+<section class="hero">
+<div><b>Evaluation &amp; Data Quality for Robot Learning</b>
+<h1>See beyond<br>the <em>clock.</em></h1>
+<p>Can a robot failure monitor beat a timer? Compare models on the same runs, or review egocentric video to see what the camera captured.</p>
+<div class="actions"><a class="button" href="./">Open workspace →</a><a href="./#csv">Audit scores →</a><a href="./#suppliers">Compare suppliers →</a></div>
+</div>
+<figure>
+<svg viewBox="0 0 480 303" role="img" aria-label="Illustration of a robot reaching for a block. A late alarm is possible only in the longer failed run.">
+<defs>
+<linearGradient id="arm" x2="0.7" y2="1"><stop stop-color="white"/><stop offset=".52" stop-color="#edeaff"/><stop offset="1" stop-color="#aea1ec"/></linearGradient>
+<linearGradient id="cone" x2="0" y2="1"><stop stop-color="#7840f1" stop-opacity=".39"/><stop offset="1" stop-color="#7840f1" stop-opacity=".03"/></linearGradient>
+<pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .35 -1 .35 0 0)"><path d="M24 0H0V24" fill="none" stroke="#967ed8" stroke-opacity=".26"/></pattern>
+</defs>
+<path fill="url(#grid)" d="M0 140L240 75L480 140V205H0Z"/>
+<ellipse cx="151" cy="171" rx="99" ry="15" fill="#5938aa" opacity=".12"/>
+<path d="M395 54L211 158Q301 202 389 158Z" fill="url(#cone)"/>
+<g transform="translate(394 50) rotate(30)" fill="#50359a"><rect x="-14" y="-12" width="33" height="25" rx="6"/><path d="M-25 -10L-12 -5V5L-25 10Z"/></g>
+<g stroke="#6750a6" stroke-width="2" fill="url(#arm)">
+<path d="M77 166L91 132H149L163 166Q120 184 77 166Z"/>
+<g stroke-linecap="round" fill="none"><path id="link" stroke="#6750a6" d="M120 138L174 48L292 91" stroke-width="39"/>
+<path d="M120 138L174 48L292 91" stroke="url(#arm)" stroke-width="35"/></g>
+<circle cx="120" cy="138" r="23"/><circle cx="174" cy="48" r="24"/><circle cx="292" cy="91" r="17"/>
+<g fill="#7852ce"><circle cx="120" cy="138" r="13"/><circle cx="174" cy="48" r="14"/><circle cx="292" cy="91" r="9"/></g>
+<path d="M284 109H300V129H284Z"/><rect x="260" y="122" width="64" height="13" rx="5"/>
+</g>
+<g stroke="#3c2a72" stroke-width="7" fill="none"><path d="M265 135V157H271M319 135V157H313"/></g>
+<path fill="#f9a245" d="M274 150H305V178H274Z"/><path fill="#d56922" d="M305 150L313 144V172L305 178Z"/><path fill="#ffcf79" d="M274 150L282 144H313L305 150Z"/>
+<g font-size="15" fill="#392360"><text x="24" y="244">Success</text><text x="24" y="279">Failure</text><text x="332" y="216">Timer alarm</text></g>
+<rect x="110" y="233" width="168" height="11" rx="5" fill="#8662e6"/><rect x="110" y="268" width="336" height="11" rx="5" fill="#442879"/>
+<path d="M374 220V290" stroke="#b34b00" stroke-width="2" stroke-dasharray="4 4"/><circle cx="374" cy="273" r="6" fill="#fa9e32"/>
+</svg>
+<figcaption>Illustration · The same alarm time, two different opportunities.</figcaption>
+</figure></section>
+<section id="results">
+<b>Published report　/　Exploratory re-evaluation</b>
+<h2>What does waiting earn?</h2>
+<p>When successful runs end early, a timer gets more chances to flag failures. Select a task to compare FIPER with a timer under the same alarm rules.</p>
+<div class="report">
+<div><label for="task">Task　</label><select id="task" aria-controls="plot"></select></div>
+<div id="plot" aria-live="polite"></div>
+<details open><summary>All five tasks · Table 2</summary>
+<div class="scroll"><table><thead><tr><th>Task</th><th>FIPER<br>bAcc</th><th>Clock<br>bAcc</th><th>FIPER<br>TWA</th><th>Clock<br>TWA</th></tr></thead>
+<tbody>
+<tr><th>PushT</th><td>0.712</td><td>0.971</td><td>0.554</td><td>0.525</td></tr>
+<tr><th>Sorting</th><td>0.661</td><td>0.726</td><td>0.542</td><td>0.511</td></tr>
+<tr><th>Stacking</th><td>0.732</td><td>0.500</td><td>0.617</td><td>0.500</td></tr>
+<tr><th>Pretzel</th><td>0.850</td><td>0.850</td><td>0.676</td><td>0.498</td></tr>
+<tr><th>PushChair</th><td>0.969</td><td>1.000</td><td>0.836</td><td>0.833</td></tr>
+</tbody></table></div></details>
+<small>Rounded paper estimates. Stacking TWA uses a 120-step normalization. See the paper for uncertainty and selection rules. These comparisons alone cannot establish visual reliance or useful advance warning.</small>
+<div class="actions"><a href="https://arxiv.org/html/2611.38981v2#S5.T2">Read Table 2 ↗</a><a href="synthetic.html">Synthetic replay ↗</a><a href="verified.html">Independent replays ↗</a></div>
+</div></section>
+<section><b>Choose a workflow</b><h2>What are you checking?</h2>
+<div class="cards">
+<article><span>01　/　Research</span><h3>Multi-model comparison</h3><p>Compare recorded failure scores on the same rollouts. See how rankings change after accounting for elapsed time.</p><a href="./#robot">Audit LeRobot logs →</a></article>
+<article><span>02　/　Collection</span><h3>Egocentric video quality</h3><p>Can you see the hand, the object and the moment of contact? Replay flagged segments and mark occlusions.</p><a href="./#visual">Open Video QC →</a></article>
+<article><span>03　/　Procurement</span><h3>Dataset acceptance</h3><p>Compare the cost per visible hour across suppliers. Check automatic flags against paired human reviews.</p><a href="./#suppliers">Compare deliveries →</a><a href="./#visibility">Review coverage →</a><a href="./#batch">Batch metadata →</a></article>
+</div></section>
+<section id="start"><b>Quickstart　/　Three-minute walkthrough</b>
+<h2>Run your first audit.</h2>
+<p>① Open the <a href="first-run/audit_report.html">sample report</a> to see a synthetic comparison. For a local run, use Git and Python 3.9+ in a clean environment.</p>
+<pre><code>git clone https://github.com/xli431/egooddball-benchmark.git
+cd egooddball-benchmark
+python3 -m pip install .
+egooddball audit examples/posteval</code></pre>
+<p>② Open the printed HTML path. Compare each monitor with its clock, then check which episodes still reach each landmark.</p>
+<p>③ After your own LeRobot evaluation, point <code>egooddball audit run</code> at your output folder. Include measured lengths, score arrival times and calibration splits for monitor comparison.</p>
+<div class="actions"><a class="button" href="https://github.com/xli431/egooddball-benchmark/blob/main/docs/first-run.md">LeRobot guide ↗</a><a href="https://github.com/xli431/egooddball-benchmark/issues/new?template=monitor.yml">Submit a monitor ↗</a></div>
+<small>Three minutes is a design target. Installation time varies.</small></section>
+</main>
+<footer>Website v1.0 · Audit Kit v0.3.2 <a href="https://github.com/xli431/egooddball-benchmark/blob/main/docs/status.md">Feature status</a><a href="https://huggingface.co/spaces/xli431/EgoOddball">Hugging Face</a><a href="https://arxiv.org/abs/2611.38981">arXiv</a><a href="https://github.com/xli431/egooddball-benchmark">GitHub</a></footer>
+<script>
+const task=document.querySelector('#task'), plot=document.querySelector('#plot');
+const rows=Array.from(document.querySelectorAll('tbody tr'),r=>Array.from(r.cells,c=>c.textContent));
+rows.forEach(([name])=>task.add(new Option(name,name)));
+function show(){
+  const [name,a,b,c,d]=rows[task.selectedIndex];
+  const chart=(title,x,y)=>`<div><strong>${title}</strong>${[['FIPER',x],['Clock',y]].map(([label,n])=>`<div class="bar">${label}<i style="width:${Number(n)*100}%"></i>${n}</div>`).join('')}</div>`;
+  plot.innerHTML=chart('Balanced accuracy · bAcc',a,b)+chart('Time-weighted accuracy · TWA',c,d);
+}
+task.onchange=show;
+show();
+</script></body></html>
