@@ -19,6 +19,23 @@ window.addEventListener('load',async()=>{
   const nav=id=>document.querySelector('[data-view="'+id+'"]').click();
   const wait=()=>new Promise(resolve=>setTimeout(resolve,100));
   check(!get('bench').hidden&&get('pair').offsetWidth,'Missing overview');
+  const more=get('more'),trigger=more.querySelector('summary');
+  const exposed=btn=>{
+    const r=btn.getBoundingClientRect();
+    return r.width>0&&r.left>=0&&r.right<=innerWidth&&btn.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+  };
+  trigger.click();await wait();
+  check(more.open&&exposed(more.querySelector('[data-view="robot"]')),'More tools clipped: '+getComputedStyle(more).overflow);
+  for(const route of ['csv','visual','suppliers']){
+    const btn=more.querySelector('[data-jump="'+route+'"]');
+    check(exposed(btn),'Role hidden '+route);
+    btn.click();await wait();
+    check(!more.open&&!get(route).hidden,'Role routing '+route);
+    trigger.click();await wait();
+  }
+  trigger.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+  check(!more.open&&document.activeElement===trigger,'Escape');
+  nav('bench');
   click('fixed');check(get('toyMetric').textContent==='0.50','Fixed length');
   click('early');check(get('toyMetric').textContent==='1.00','Early stop');
   click('costDemo');await wait();
@@ -69,7 +86,7 @@ with tempfile.TemporaryDirectory() as tmp:
     shutil.copytree(Path(__file__).resolve().parents[1]/'docs',root)
     page=root/'index.html'
     src=page.read_text()
-    page.write_text(src.replace('<script src="workspace.js">','<script>'+probe+'</script><script src="workspace.js">'))
+    page.write_text(src.replace('<script src="workspace.js?v=roles1">','<script>'+probe+'</script><script src="workspace.js?v=roles1">'))
     with http.server.ThreadingHTTPServer(('127.0.0.1',0),lambda *args: Handler(*args,directory=root)) as server:
         threading.Thread(target=server.serve_forever,daemon=True).start()
         done=threading.Event()

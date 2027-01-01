@@ -61,7 +61,16 @@ function workspace(selectView,readQC){
   document.addEventListener('keydown',e=>{
     if(e.key==='Escape'&&extra.open){extra.open=false;extra.querySelector('summary').focus()}
   });
-  for(const btn of document.querySelectorAll('[data-jump]'))btn.onclick=()=>open(btn.dataset.jump);
+  for(const btn of document.querySelectorAll('[data-jump]'))btn.onclick=()=>{
+    const target=btn.dataset.jump;
+    open(target);
+    const title=find(target).querySelector('h2')||find(target);
+    title.tabIndex=-1;
+    title.focus({preventScroll:true});
+  };
+  extra.addEventListener('focusout',event=>{
+    if(event.relatedTarget&&!extra.contains(event.relatedTarget))extra.open=false;
+  });
   find('scanDemo').onclick=()=>{
     open('visual');
     if(!readQC()&&find('vqCancel').disabled&&!find('vqFiles').files.length)find('vqTry').click();

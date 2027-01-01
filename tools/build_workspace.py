@@ -24,7 +24,7 @@ patch('<title>EgoOddball · Robot failure monitor audit</title>', '''<!-- Adapte
 <title>EgoOddball · Evaluation &amp; Data Quality for Robot Learning</title>
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src blob: data:; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">''')
-patch('<main><header>', '<link rel="stylesheet" href="workspace.css"><main><header>')
+patch('<main><header>', '<link rel="stylesheet" href="workspace.css?v=roles1"><main><header>')
 patch('Robot data &amp; monitor audit</small></header>', '''<span>Evaluation &amp; Data Quality for Robot Learning</span></small>
 <div class="links"><a href="about.html" target="_blank" rel="noopener">About ↗</a><a href="https://huggingface.co/spaces/xli431/EgoOddball" target="_blank" rel="noopener">Hugging Face ↗</a></div></header>''')
 nav = page.split('<nav>',1)[1].split('</nav>',1)[0]
@@ -37,9 +37,25 @@ extra = 'robot visibility batch demo review'.split()
 assert set(primary+extra)==set(views)
 views['bench']=views['bench'].replace('Benchmark','Overview')
 views['csv']=views['csv'].replace('Audit your CSV','Monitor audit')
+def role(view, icon, name, context, action):
+    svg = re.search(r'(<svg .*?</svg>)', views[icon]).group(1)
+    return (f'<button class="role" data-jump="{view}">{svg}'
+            f'<span><strong>{name}</strong><span>{context}</span></span>'
+            f'<b>{action} →</b></button>')
+
+roles = ''.join([
+    role('csv', 'robot', 'Robot researchers',
+         'Import CSV or LeRobot logs. Compare your monitor with a timer.', 'Monitor audit'),
+    role('visual', 'visual', 'Data collection teams',
+         'Rate each second of video. See visible and hidden time update as you go.', 'Video QC'),
+    role('suppliers', 'suppliers', 'Data buyers',
+         'Compare reviewed footage, unresolved time and cost per visible hour.', 'Suppliers'),
+])
 patch('<nav>'+nav+'</nav>', '<nav aria-label="Workspace">'+''.join(views[k] for k in primary)+
-      '<details id="more"><summary>More ▾</summary><div>'+''.join(views[k] for k in extra)+
-      '<button id="wipe">Reset all</button></div></details></nav>')
+      '<details id="more"><summary>More ▾</summary><div class="menu">'
+      '<h3>Start with your role</h3>'+roles+
+      '<h3>More tools</h3><div class="toolList">'+''.join(views[k] for k in extra)+
+      '<button id="wipe">Reset all</button></div></div></details></nav>')
 start=page.index('<div class="intro">',page.index('<article id="bench"'))
 end=page.index('<div class="grasp">',start)
 intro=page[start:end]
@@ -76,7 +92,7 @@ patch('<div id="tools"></div>', '''<div id="tools"></div>
 patch('<h3 id="vqHeading" tabindex="-1">Review clips</h3>', '''<h3 id="vqHeading" tabindex="-1">Review clips</h3>
 <div class="liveRow"><b id="liveStats" role="status"></b><button id="sendCoverage">View visibility →</button><button class="primary" id="sendBuyer">Price this batch →</button></div>
 <small>Rate each second below, then send a snapshot. Resend after editing. Clearing this panel leaves sent copies in place.</small><div id="transferError" role="alert"></div>''')
-patch('<script id="kit">','<script src="workspace.js"></script><script id="kit">')
+patch('<script id="kit">','<script src="workspace.js?v=roles1"></script><script id="kit">')
 patch('function setupVisual(){','let readQC;\nfunction setupVisual(){')
 patch('let job=null,report=null,active=null,until=null;', '''let job=null,report=null,active=null,until=null;
  readQC=()=>report;''')
@@ -84,8 +100,6 @@ patch(' const views=[...document.querySelectorAll(\'[data-view]\')];', ''' const
  let lastAudit=null;''')
 patch('clearReport();for(let b of views)', '''if(['csv','robot','review'].includes(v)&&v!==lastAudit){clearReport();lastAudit=v}
   document.getElementById('more').open=false;
-  const secondary=document.querySelector('#more [data-view="'+v+'"]');
-  document.querySelector('#more summary').textContent=(secondary?.textContent.trim()||'More')+' ▾';
   if(by(v)?.resizePanel)requestAnimationFrame(by(v).resizePanel);
   for(let b of views)''')
 patch("if(!input.closest('#batch'))input.onchange=clearReport", "if(input.closest('#csv,#robot,#review'))input.onchange=clearReport")
