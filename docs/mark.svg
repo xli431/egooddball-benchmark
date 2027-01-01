@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs>
+<linearGradient id="rim" x2=".75" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#bb85ff"/><stop offset=".65" stop-color="#7332cb"/><stop offset="1" stop-color="#efdfff"/></linearGradient>
+<radialGradient id="crystal" cx=".6" cy=".43" r=".59"><stop stop-color="#310473"/><stop offset=".7" stop-color="#6610c9"/><stop offset="1" stop-color="#c27bff"/></radialGradient>
+</defs>
+<path fill="url(#rim)" d="M4 22Q-3 4 32 4T60 22L40 56Q32 69 24 56Z"/>
+<path fill="url(#crystal)" d="M6 22Q0 6 31 6T57 22L39 54Q32 66 25 54Z"/>
+<path d="M8 15Q18 4 47 9" fill="none" stroke="#fff" opacity=".63"/>
+<circle cx="33" cy="27" r="13" fill="#c89fff" opacity=".76"/>
+<circle cx="31" cy="26" r="12" fill="#f5edff" stroke="white"/>
+<path d="M31 19v7l5 3" fill="none" stroke="#4a0a93" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="43" cy="16" r="3.6" fill="#ffcf73" stroke="#590da1" stroke-width="1.4"/></svg>

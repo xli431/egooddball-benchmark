@@ -1,12 +1,23 @@
+<p align="center"><a href="https://huggingface.co/spaces/xli431/EgoOddball"><img src="docs/mark.svg" width="76" alt="Open EgoOddball on Hugging Face"></a></p>
+
 # EgoOddball Benchmark
 
-[Verified leaderboard](https://xli431.github.io/egooddball-benchmark/verified.html) · [Submit a monitor](https://github.com/xli431/egooddball-benchmark/issues/new?template=monitor.yml) · [Independent review guide](docs/review.md) · [Interactive Space](https://huggingface.co/spaces/xli431/EgoOddball)
+**See beyond the clock.** Does your robot failure monitor beat a timer running under the same alarm rules?
 
-Verified entries require independent score replay and a separate maintainer review. Published estimates and synthetic examples are outside this board.
+[![Try EgoOddball on Hugging Face](https://img.shields.io/badge/Hugging%20Face-Open%20interactive%20Space-6838CA?style=for-the-badge&logo=huggingface)](https://huggingface.co/spaces/xli431/EgoOddball)
 
-[Open the benchmark](https://xli431.github.io/egooddball-benchmark/) · [Method](docs/benchmark.md) · [LeRobot guide](docs/lerobot.md) · [Paper](https://arxiv.org/abs/2611.38981)
+[Website](https://xli431.github.io/egooddball-benchmark/) · [Three-minute guide](docs/first-run.md) · [Paper on arXiv](https://arxiv.org/abs/2611.38981) · [Release status](docs/status.md)
 
-After policy evaluation, check whether the ranking of failure monitors survives a clock baseline. This offline tool uses recorded outcomes and score arrival times. All bundled trajectories and scores are synthetic. The demo illustrates an evaluation artifact and makes no performance claim about published detectors.
+On PushT, a sensor-free clock scored **0.971** balanced accuracy versus **0.712** for FIPER. Time-weighted accuracy changed the comparison to **0.525** versus **0.554**. [Explore five published tasks](https://xli431.github.io/egooddball-benchmark/#results) · [Source, Table 2](https://arxiv.org/html/2611.38981v2#S5.T2)
+
+| Your goal | Start here |
+| --- | --- |
+| Audit a monitor without installing anything | [Run the interactive Space](https://huggingface.co/spaces/xli431/EgoOddball) |
+| Add a check after policy evaluation | [LeRobot integration](docs/lerobot.md) · [Input formats](docs/posteval.md) |
+| Inspect video or review a delivery | [Video QC and batch checks on Hugging Face](https://huggingface.co/spaces/xli431/EgoOddball) |
+| Submit a method for independent replay | [Leaderboard](https://xli431.github.io/egooddball-benchmark/verified.html) · [Submit](https://github.com/xli431/egooddball-benchmark/issues/new?template=monitor.yml) · [Review process](docs/review.md) |
+
+The Audit Kit evaluates recorded runs offline. Published estimates, synthetic walkthroughs and independently verified entries are separate. Video review supports human judgment. It cannot certify training value.
 
 ## Run your first audit
 
@@ -30,7 +41,7 @@ Use your configured simulation flags. The audit finds eval_info.json, lengths.cs
 
 Try both monitor comparison and figure export on a synthetic evaluation with egooddball audit examples/posteval. Open the HTML path printed by the CLI. Keep the adjacent SVG figures, JSON and LaTeX table together.
 
-## Reproduce the page
+## Reproduce the [synthetic benchmark](https://xli431.github.io/egooddball-benchmark/synthetic.html)
 
 From this checkout with Python 3.9+ and a fresh output directory, run
 
@@ -41,7 +52,7 @@ python3 -m egooddball lerobot --input examples/lerobot \
   --profiles examples/benchmark/profiles.json --output replay --draws 1000 --seed 42
 diff docs/benchmark.json replay/benchmark.json
 diff docs/ranking.svg replay/ranking.svg
-diff docs/index.html replay/index.html
+diff docs/synthetic.html replay/index.html
 ```
 
 Open replay/index.html. Timer ranks first on raw balanced accuracy and ties for second on margin over the clock. At the last landmark the tool abstains because no successes remain. The JSON includes thresholds, split sizes, rank intervals, A3 choices and input digests. Use CPython 3.9.13 for the reference build.

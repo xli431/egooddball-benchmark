@@ -1,8 +1,21 @@
-# First audit after LeRobot
+# Three-minute walkthrough · Your first audit
 
 [View a finished synthetic report](https://xli431.github.io/egooddball-benchmark/first-run/audit_report.html) · [Try the Space](https://huggingface.co/spaces/xli431/EgoOddball)
 
-## Install and try it
+## 1. See the effect
+
+Start with the [published PushT comparison](https://xli431.github.io/egooddball-benchmark/#results). A timer has more chances to fire on long failures. Compare balanced accuracy with time-weighted accuracy. Neither score on its own shows how early a warning arrived.
+
+## 2. Run a synthetic example
+
+For a browser-only walkthrough, [open Hugging Face](https://huggingface.co/spaces/xli431/EgoOddball) and try the demo. For local work, clone the repository first.
+
+~~~sh
+git clone https://github.com/xli431/egooddball-benchmark.git
+cd egooddball-benchmark
+~~~
+
+The three-minute target assumes an existing Python environment. It has not been timed with external users.
 
 From the root of a clean checkout, install in your evaluation environment. Use Python 3.9+ for offline auditing. The optional simulator entry point needs the dependencies of your own LeRobot installation.
 
@@ -14,7 +27,7 @@ egooddball audit examples/posteval
 
 The first report uses bundled synthetic data. The second exercises LeRobot-format input with two invented monitors. Open the printed HTML path. Read the duration ceiling, then compare the monitors against the matched clock on the full TEST episodes and at supported landmarks. A positive margin alone does not establish vision, early intervention or causal benefit.
 
-## Daily use
+## 3. Use your own run
 
 Keep your usual policy and simulation flags. Use a new evaluation directory per run. If you already have a logger recording measured decision counts, the workflow is
 

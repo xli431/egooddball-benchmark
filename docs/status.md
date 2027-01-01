@@ -1,0 +1,17 @@
+# EgoOddball release status
+
+[Website](https://xli431.github.io/egooddball-benchmark/) · [Hugging Face Space](https://huggingface.co/spaces/xli431/EgoOddball) · [Paper](https://arxiv.org/abs/2611.38981) · [GitHub](https://github.com/xli431/egooddball-benchmark)
+
+Website v1.0 introduces the five-task report preview, workflow navigation and [three-minute walkthrough](first-run.md). Website, toolkit, review features and paper follow separate version histories.
+
+| Component | Availability | Evidence and limits |
+| --- | --- | --- |
+| Audit Kit 0.3.2 | Local installation from source | Offline LeRobot audit. Measured lengths and score logs determine which comparisons are available. |
+| Paper v2 | [Published estimates](https://arxiv.org/html/2611.38981v2#S5.T2) | Five exploratory FIPER comparisons. The web preview uses rounded Table 2 values. See the paper for uncertainty. |
+| Example reports | [Synthetic replay](https://xli431.github.io/egooddball-benchmark/synthetic.html) | Demonstrate the software with invented data. [Reproduction commands](../README.md#reproduce-the-synthetic-benchmark). |
+| Verified leaderboard | [Public ledger](https://xli431.github.io/egooddball-benchmark/verified.html) | Requires independent score replay and maintainer review. See [review scope](review.md). |
+| Visual Data Quality 0.6 | Space | Sampled video checks support triage. Short problems can be missed. |
+| Interaction Quality 0.7 | Space | Human visibility review. Optional detector candidates require a local script. |
+| Task-Relevant Data Quality 0.8 | Private development pilot | Independent annotations and external validation pending. No automated usable-hours estimate is certified. |
+
+Use authorized recordings only. Keep private media and reports out of public issues. A duration difference alone cannot demonstrate visual reliance, timely warning or intervention benefit.
