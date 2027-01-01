@@ -1,4 +1,8 @@
-# Monitor comparison 0.3
+# Multi-model comparison for robot failure monitors
+
+**Audit Kit · Monitor comparison 0.3** · [Example rankings](https://xli431.github.io/egooddball-benchmark/synthetic.html) · [Hugging Face Space](https://huggingface.co/spaces/xli431/EgoOddball)
+
+Compare recorded scores from several failure monitors on the same robot rollouts. A monitor can use vision alone or combine multiple inputs, such as video and robot state. The audit reads the resulting scores and their arrival times. Testing whether a multimodal monitor relies on a particular input requires a separate ablation.
 
 Use `--profiles examples/benchmark/profiles.json` with the LeRobot or flat audit command. Use at least two named profiles. Each has a primary setting and named alternatives. Fix the streams, settings, primary, sampling grid, landmarks and seed before evaluation. Compare one task at a time. All streams must share observation and availability times. Do not forward-fill missing detector calls. For unmatched grids use separate reports.
 

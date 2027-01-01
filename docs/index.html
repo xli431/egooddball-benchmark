@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>EgoOddball · Robot failure monitor evaluation</title>
-<meta name="description" content="Compare robot failure monitors with matched clocks, review egocentric video and run a local audit after LeRobot evaluation.">
+<title>EgoOddball · Robot failure monitors and egocentric video quality</title>
+<meta name="description" content="Compare robot failure monitors after LeRobot evaluation. Run a multi-model audit on recorded scores or review egocentric video quality in Hugging Face Spaces.">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="site.css">
 </head><body>
 <header><a class="brand" href="./"><img width="44" height="44" src="mark.svg" alt="">EgoOddball</a>
@@ -10,9 +10,9 @@
 <a class="button" href="https://huggingface.co/spaces/xli431/EgoOddball">Hugging Face ↗</a></header>
 <main>
 <section class="hero">
-<div><b>Robot failure monitor evaluation</b>
+<div><b>Robot learning · Evaluation &amp; data quality</b>
 <h1>See beyond<br>the <em>clock.</em></h1>
-<p>When successful runs end early, a timer gets more chances to sound an alarm on failures. Does your monitor beat that timer?</p>
+<p>Can a robot failure monitor beat a timer? Compare models on the same runs, or review egocentric video to see what the camera captured.</p>
 <div class="actions"><a class="button" href="https://huggingface.co/spaces/xli431/EgoOddball">Try on Hugging Face ↗</a><a href="#start">Run locally ↓</a></div>
 </div>
 <figure>
@@ -45,7 +45,7 @@
 <section id="results">
 <b>Published report　/　Exploratory re-evaluation</b>
 <h2>What does waiting earn?</h2>
-<p>Compare FIPER with its matched clock. Switch tasks to see how the two measures change.</p>
+<p>When successful runs end early, a timer gets more chances to flag failures. Select a task to compare FIPER with a timer under the same alarm rules.</p>
 <div class="report">
 <div><label for="task">Task　</label><select id="task" aria-controls="plot"></select></div>
 <div id="plot" aria-live="polite"></div>
@@ -63,9 +63,9 @@
 </div></section>
 <section><b>Choose a workflow</b><h2>What are you checking?</h2>
 <div class="cards">
-<article><span>01　/　Research</span><h3>Monitor scores</h3><p>Compare alarm scores with elapsed time. Inspect rank changes and export figures.</p><a href="#start">Audit a run ↓</a></article>
-<article><span>02　/　Collection</span><h3>Interaction visibility</h3><p>Open Video QC in the Space. Review flagged seconds and mark where contact is visible or hidden.</p><a href="https://huggingface.co/spaces/xli431/EgoOddball">Open Video QC in Space ↗</a></article>
-<article><span>03　/　Procurement</span><h3>Batch acceptance</h3><p>Check delivery metadata against your rules. Human review is still needed to assess useful footage.</p><a href="https://huggingface.co/spaces/xli431/EgoOddball">Check a batch in Space ↗</a></article>
+<article><span>01　/　Research</span><h3>Multi-model comparison</h3><p>Compare recorded failure scores on the same rollouts. See how rankings change after accounting for elapsed time.</p><a href="synthetic.html">Explore sample rankings ↗</a></article>
+<article><span>02　/　Collection</span><h3>Egocentric video quality</h3><p>Can you see the hand, the object and the moment of contact? Replay flagged segments and mark occlusions.</p><a href="https://huggingface.co/spaces/xli431/EgoOddball">Open Video QC in Space ↗</a></article>
+<article><span>03　/　Procurement</span><h3>Dataset acceptance</h3><p>Check a delivery against your metadata requirements. Review the footage before deciding how much is usable.</p><a href="https://huggingface.co/spaces/xli431/EgoOddball">Check a batch in Space ↗</a></article>
 </div></section>
 <section id="start"><b>Quickstart　/　Three-minute walkthrough</b>
 <h2>Run your first audit.</h2>

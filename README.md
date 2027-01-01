@@ -2,7 +2,7 @@
 
 # EgoOddball Benchmark
 
-**See beyond the clock.** Does your robot failure monitor beat a timer running under the same alarm rules?
+**See beyond the clock.** Compare robot failure monitors against a sensor-free timer. Review egocentric video to see whether hands, objects and key interactions are visible.
 
 [![Try EgoOddball on Hugging Face](https://img.shields.io/badge/Hugging%20Face-Open%20interactive%20Space-6838CA?style=for-the-badge&logo=huggingface)](https://huggingface.co/spaces/xli431/EgoOddball)
 
@@ -12,9 +12,10 @@ On PushT, a sensor-free clock scored **0.971** balanced accuracy versus **0.712*
 
 | Your goal | Start here |
 | --- | --- |
-| Audit a monitor without installing anything | [Run the interactive Space](https://huggingface.co/spaces/xli431/EgoOddball) |
-| Add a check after policy evaluation | [LeRobot integration](docs/lerobot.md) · [Input formats](docs/posteval.md) |
-| Inspect video or review a delivery | [Video QC and batch checks on Hugging Face](https://huggingface.co/spaces/xli431/EgoOddball) |
+| Audit a failure monitor in your browser | [Run the interactive Space](https://huggingface.co/spaces/xli431/EgoOddball) |
+| Compare failure monitors on the same rollouts | [Multi-model comparison](docs/benchmark.md) · [Synthetic ranking report](https://xli431.github.io/egooddball-benchmark/synthetic.html) |
+| Add a check after LeRobot policy evaluation | [LeRobot integration](docs/lerobot.md) · [Input formats](docs/posteval.md) |
+| Review egocentric video quality and delivery metadata | [Video QC and batch checks on Hugging Face](https://huggingface.co/spaces/xli431/EgoOddball) |
 | Submit a method for independent replay | [Leaderboard](https://xli431.github.io/egooddball-benchmark/verified.html) · [Submit](https://github.com/xli431/egooddball-benchmark/issues/new?template=monitor.yml) · [Review process](docs/review.md) |
 
 The Audit Kit evaluates recorded runs offline. Published estimates, synthetic walkthroughs and independently verified entries are separate. Video review supports human judgment. It cannot certify training value.
