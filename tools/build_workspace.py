@@ -22,9 +22,10 @@ def patch(old, new):
 
 patch('<title>EgoOddball · Robot failure monitor audit</title>', '''<!-- Adapted from xli431/EgoOddball Space (Apache-2.0). Added workspace navigation and in-memory delivery review. See tools/build_workspace.py. -->
 <title>EgoOddball · Evaluation &amp; Data Quality for Robot Learning</title>
+<meta name="description" content="A shared review toolkit for egocentric data providers and buyers. Measure interaction visibility, check delivery requirements and compare robot failure monitors.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src blob: data:; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">''')
-patch('<main><header>', '<link rel="stylesheet" href="workspace.css?v=roles1"><main><header>')
+patch('<main><header>', '<link rel="stylesheet" href="workspace.css?v=delivery1"><main><header>')
 patch('Robot data &amp; monitor audit</small></header>', '''<span>Evaluation &amp; Data Quality for Robot Learning</span></small>
 <div class="links"><a href="about.html" target="_blank" rel="noopener">About ↗</a><a href="https://huggingface.co/spaces/xli431/EgoOddball" target="_blank" rel="noopener">Hugging Face ↗</a></div></header>''')
 nav = page.split('<nav>',1)[1].split('</nav>',1)[0]
@@ -62,11 +63,19 @@ intro=page[start:end]
 paths=intro[intro.index('<div class="paths">'):intro.index('<div class="hero">')]
 paths=paths.replace('Check my recordings →','Check episode mix →').replace('Inspect a sample →','Inspect episode lengths →')
 patch(intro,'''<div class="lead"><div><h1>See beyond the clock.</h1>
-<p>Same grasps, same alarm. Switch to <strong>Fixed length</strong> to see what timing alone can earn.</p></div>
+<p>A shared toolkit for <strong>egocentric data providers and buyers</strong>. Measure how often hand–object contact is visible, check agreed delivery requirements and compare supplier costs.</p></div>
 <button class="primary" id="guided">Try guided audit →</button></div>
+<div class="delivery" role="group" aria-label="Egocentric data delivery workflow">
+<button data-jump="visual"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4M6 12h6m-3-3v6"/></svg><span><b>Data providers</b><small>Review footage</small></span></button>
+<span aria-hidden="true">→</span>
+<button data-jump="batch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="18" rx="3"/><rect x="8" y="2" width="8" height="5" rx="2"/><path d="m8 14 3 3 5-6"/></svg><span><b>EgoOddball</b><small>Check delivery rules</small></span></button>
+<span aria-hidden="true">→</span>
+<button data-jump="suppliers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-4m5 4V6m5 10V9"/></svg><span><b>Data buyers</b><small>Compare costs</small></span></button>
+</div>
 <div class="hero"><div>''')
 patch('Synthetic grasp · Schematic','Synthetic grasp')
-patch('White line = replay position. Gold clock = alarm. Switch the recording rule to compare the same grasps.', 'White line · playback &nbsp; / &nbsp; Gold clock · alarm')
+patch('White line = replay position. Gold clock = alarm. Switch the recording rule to compare the same grasps.', 'Switch to <strong>Fixed length</strong> to test the same alarm. White = playback. Gold = alarm.')
+
 patch('<div class="line"><h3>From logs to a decision</h3>', '''<div class="quick" aria-label="Start with your data">
 <button id="startCSV"><b>Audit CSV →</b><span>Check monitor scores</span></button>
 <button id="startRobot"><b>LeRobot →</b><span>Inspect evaluation logs</span></button>

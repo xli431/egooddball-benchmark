@@ -24,6 +24,13 @@ window.addEventListener('load',async()=>{
     const r=btn.getBoundingClientRect();
     return r.width>0&&r.left>=0&&r.right<=innerWidth&&btn.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
   };
+  for(const route of ['visual','batch','suppliers']){
+    const step=document.querySelector('.delivery [data-jump="'+route+'"]');
+    check(exposed(step),'Hidden delivery shortcut '+route);
+    step.click();await wait();
+    check(!get(route).hidden,'Incorrect delivery destination '+route);
+    nav('bench');await wait();
+  }
   trigger.click();await wait();
   check(more.open&&exposed(more.querySelector('[data-view="robot"]')),'More tools clipped: '+getComputedStyle(more).overflow);
   for(const route of ['csv','visual','suppliers']){

@@ -2,7 +2,9 @@
 
 # EgoOddball — Evaluation & Data Quality for Robot Learning
 
-**See beyond the clock.** Compare robot failure monitors against a sensor-free timer. Review egocentric video to see whether hands, objects and key interactions are visible.
+**See beyond the clock.** Compare robot failure monitors against a sensor-free timer. Egocentric data providers and buyers can use the same review criteria across a delivery.
+
+[Review hand–object visibility](https://xli431.github.io/egooddball-benchmark/#visual) → [Check agreed delivery rules](https://xli431.github.io/egooddball-benchmark/#batch) → [Compare cost per visible hour](https://xli431.github.io/egooddball-benchmark/#suppliers)
 
 **[Open the all-in-one workspace →](https://xli431.github.io/egooddball-benchmark/)**
 

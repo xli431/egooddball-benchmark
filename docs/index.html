@@ -1,13 +1,14 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <!-- Adapted from xli431/EgoOddball Space (Apache-2.0). Added workspace navigation and in-memory delivery review. See tools/build_workspace.py. -->
 <title>EgoOddball · Evaluation &amp; Data Quality for Robot Learning</title>
+<meta name="description" content="A shared review toolkit for egocentric data providers and buyers. Measure interaction visibility, check delivery requirements and compare robot failure monitors.">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src blob: data:; frame-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%20aria-hidden%3D%22true%22%3E%0A%3Cdefs%3E%0A%3ClinearGradient%20id%3D%22rim%22%20x2%3D%22.75%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23fff%22/%3E%3Cstop%20offset%3D%22.35%22%20stop-color%3D%22%23bb85ff%22/%3E%3Cstop%20offset%3D%22.65%22%20stop-color%3D%22%237332cb%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23efdfff%22/%3E%3C/linearGradient%3E%0A%3CradialGradient%20id%3D%22crystal%22%20cx%3D%22.6%22%20cy%3D%22.43%22%20r%3D%22.59%22%3E%3Cstop%20stop-color%3D%22%23310473%22/%3E%3Cstop%20offset%3D%22.7%22%20stop-color%3D%22%236610c9%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c27bff%22/%3E%3C/radialGradient%3E%0A%3C/defs%3E%0A%3Cpath%20fill%3D%22url%28%23rim%29%22%20d%3D%22M4%2022Q-3%204%2032%204T60%2022L40%2056Q32%2069%2024%2056Z%22/%3E%0A%3Cpath%20fill%3D%22url%28%23crystal%29%22%20d%3D%22M6%2022Q0%206%2031%206T57%2022L39%2054Q32%2066%2025%2054Z%22/%3E%0A%3Cpath%20d%3D%22M8%2015Q18%204%2047%209%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20opacity%3D%22.63%22/%3E%0A%3Ccircle%20cx%3D%2233%22%20cy%3D%2227%22%20r%3D%2213%22%20fill%3D%22%23c89fff%22%20opacity%3D%22.76%22/%3E%0A%3Ccircle%20cx%3D%2231%22%20cy%3D%2226%22%20r%3D%2212%22%20fill%3D%22%23f5edff%22%20stroke%3D%22white%22/%3E%0A%3Cpath%20d%3D%22M31%2019v7l5%203%22%20fill%3D%22none%22%20stroke%3D%22%234a0a93%22%20stroke-width%3D%223.4%22%20stroke-linecap%3D%22round%22/%3E%0A%3Ccircle%20cx%3D%2243%22%20cy%3D%2216%22%20r%3D%223.6%22%20fill%3D%22%23ffcf73%22%20stroke%3D%22%23590da1%22%20stroke-width%3D%221.4%22/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#27193e;font:16px/1.48 system-ui}main{max-width:940px;margin:auto;padding:4vw}header,footer,label{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header{font-weight:750;letter-spacing:1px}small{font-size:12px;letter-spacing:1px;text-transform:uppercase}h1{font: bold clamp(30px,5vw,48px)/1.1 Georgia;margin:32px 0 10px}p{max-width:72ch}section{background:white;border:1px solid #d7c8ed;padding:20px;border-radius:14px;margin:20px 0}input{width:100%;accent-color:#651bb6}output,strong,a{color:#651bb6;font-weight:700}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:14px 5px;border-bottom:1px solid #e1e6e6}td:first-child,th:first-child{text-align:left}td:nth-child(3){color:#14679b}td:nth-child(4){color:#8b4b09}i{display:block;height:5px;background:currentColor;border-radius:4px;margin:5px 0 0 auto}#read{padding-left:14px;border-left:3px solid #651bb6}footer{font-size:14px}summary{cursor:pointer} @media(max-width:600px){section{padding:9px}table{font-size:12px}td,th{padding:10px 2px}main{padding:12px}}
 </style>
-<link rel="stylesheet" href="workspace.css?v=roles1"><main><header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+<link rel="stylesheet" href="workspace.css?v=delivery1"><main><header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
 <defs>
 <linearGradient id="rim" x2=".75" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#bb85ff"/><stop offset=".65" stop-color="#7332cb"/><stop offset="1" stop-color="#efdfff"/></linearGradient>
 <radialGradient id="crystal" cx=".6" cy=".43" r=".59"><stop stop-color="#310473"/><stop offset=".7" stop-color="#6610c9"/><stop offset="1" stop-color="#c27bff"/></radialGradient>
@@ -280,8 +281,15 @@ nav button,nav button[aria-pressed=true]{font-size:13px;gap:5px}
 <template id="panels">
 <article id="bench" hidden>
 <div class="lead"><div><h1>See beyond the clock.</h1>
-<p>Same grasps, same alarm. Switch to <strong>Fixed length</strong> to see what timing alone can earn.</p></div>
+<p>A shared toolkit for <strong>egocentric data providers and buyers</strong>. Measure how often hand–object contact is visible, check agreed delivery requirements and compare supplier costs.</p></div>
 <button class="primary" id="guided">Try guided audit →</button></div>
+<div class="delivery" role="group" aria-label="Egocentric data delivery workflow">
+<button data-jump="visual"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4M6 12h6m-3-3v6"/></svg><span><b>Data providers</b><small>Review footage</small></span></button>
+<span aria-hidden="true">→</span>
+<button data-jump="batch"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="18" rx="3"/><rect x="8" y="2" width="8" height="5" rx="2"/><path d="m8 14 3 3 5-6"/></svg><span><b>EgoOddball</b><small>Check delivery rules</small></span></button>
+<span aria-hidden="true">→</span>
+<button data-jump="suppliers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18M7 16v-4m5 4V6m5 10V9"/></svg><span><b>Data buyers</b><small>Compare costs</small></span></button>
+</div>
 <div class="hero"><div><div class="grasp">
 <div class="line"><small>Synthetic grasp</small><output id="replayTime">Step 0 / 10</output></div>
 <div class="angles"><button id="sideView" aria-pressed="true">Side view</button><button id="wristView" aria-pressed="false">Wrist camera</button></div>
@@ -391,7 +399,7 @@ nav button,nav button[aria-pressed=true]{font-size:13px;gap:5px}
 </svg>
 <label for="alarmStep">Move the alarm <output id="alarmNumber">Step 7</output></label>
 <input id="alarmStep" type="range" min="1" max="9" value="7">
-<p style="font-size:13px;margin:0 0 12px">White line · playback &nbsp; / &nbsp; Gold clock · alarm</p>
+<p style="font-size:13px;margin:0 0 12px">Switch to <strong>Fixed length</strong> to test the same alarm. White = playback. Gold = alarm.</p>
 <div class="toyScore" aria-live="polite"><b id="toyMetric">1.00</b><span id="toyText"></span></div>
 </div></div>
 <div class="quick" aria-label="Start with your data">

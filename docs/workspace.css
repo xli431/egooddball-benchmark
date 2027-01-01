@@ -93,3 +93,21 @@ html{scroll-padding-top:68px}
  #bench .armStatus{min-height:30px}
  #armMessage{font-size:12px;min-height:30px}
 }
+.lead>div{flex:1 1 540px}
+.lead p{max-width:84ch}
+.delivery{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:12px;margin:0 0 15px}
+.delivery>span{font:600 20px system-ui;color:#8655c9}
+.delivery button{display:flex;align-items:center;justify-content:center;text-align:left;gap:12px;min-width:0;margin:0;padding:9px;background:#ffffffbf;border:1px solid #dbccf5;border-radius:14px;box-shadow:0 3px 12px #44227e0a;color:#392165}
+.delivery button:hover,.delivery button:focus-visible{background:#ede4ff;border-color:#8253c9}
+.delivery svg{width:25px;fill:none;stroke:#6937bb;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.delivery b,.delivery small{display:block;line-height:1.35}
+.delivery b{font-size:15px}
+.delivery small{font:500 13px/1.35 system-ui;letter-spacing:0;text-transform:none;color:#584b72}
+@media(max-width:730px){
+ .delivery{gap:3px;margin-bottom:10px}
+ .delivery button{align-self:stretch;padding:7px 2px;text-align:center;white-space:normal}
+ .delivery svg{display:none}
+ .delivery b{font-size:12px}
+ .delivery small{font-size:11px}
+ .delivery>span{font-size:13px}
+}
