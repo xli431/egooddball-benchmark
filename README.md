@@ -26,6 +26,8 @@ Run locally on CPU with Python 3.9+ or, from a repository checkout, use `docker 
 
 ### Research tracks
 
+[Compare your own scores and check entry criteria](protocols/tracks.md) · [CSV adapter](protocols/score_pusht.py)
+
 | Track | Current scope | Evidence still needed |
 |---|---|---|
 | T1 Time bias | Recorded PushT timer and two online signals | More policies and independently reproduced scores |

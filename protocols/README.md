@@ -2,6 +2,8 @@
 
 The standard-library command reads the four CSVs in egooddball/assets and checks their SHA-256 identities. It does not download a model. Read [the attribution notice](../egooddball/assets/NOTICE.md) and the [pilot](pusht.md) and [replication](replication.md) plans before interpreting results. These are author diagnostics. New benchmark inputs and software have separate versions.
 
+[Try a recorded monitor and read the five track definitions](tracks.md)
+
 ## Optional ACT collection
 
 Use Python 3.11 in a dedicated environment. From this directory, install the pinned simulation stack. Download the upstream source wheel rather than running a checkpoint's repository code. The adapter checks the extracted ACT source and each weight file before loading. Upstream ACT is by Tony Z. Zhao and the Hugging Face team, Apache 2.0. The adapter uses the model classes with local configuration, zero latent in eval mode, stored normalizers, CPU and two torch threads.
