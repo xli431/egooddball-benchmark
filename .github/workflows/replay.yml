@@ -22,3 +22,25 @@ jobs:
       - run: diff -u docs/replay/metrics.csv run/metrics.csv
       - run: diff -u docs/replay/table.tex run/table.tex && diff -u docs/replay/metrics.svg run/metrics.svg
       - run: docker build -t eo-audit . && docker run --rm --network none eo-audit
+  pypi:
+    if: github.repository == 'xli431/egooddball-benchmark' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions: {}
+    steps:
+      - name: Install the public PyPI wheel in a clean environment
+        run: |
+          python3 -m venv clean
+          echo 'egooddball==0.4.0 --hash=sha256:4e56bfd7ecd064fc9005387eeda7c6ce2df6605a11c6e873c082bf77fda9a791' > locked.txt
+          clean/bin/python -m pip --isolated install --no-cache-dir --no-deps --only-binary=:all: --require-hashes --index-url https://pypi.org/simple -r locked.txt
+          clean/bin/python -m pip check
+      - name: Compare both suites with the frozen v0.4.0 metrics
+        run: |
+          clean/bin/egooddball benchmark --suite pusht --output push > /dev/null
+          clean/bin/egooddball benchmark --suite ur3 --output ur3 > /dev/null
+          clean/bin/egooddball benchmark --suite all --output both > /dev/null
+          cat push/metrics.csv > combined.csv
+          tail -n +2 ur3/metrics.csv >> combined.csv
+          diff -u combined.csv both/metrics.csv
+          echo '7b6f0eb5333ccc0ad0ffec98858f939c861df5ea3068312688fd86600f78193c  combined.csv' | sha256sum -c -
+          wc -l push/metrics.csv ur3/metrics.csv combined.csv

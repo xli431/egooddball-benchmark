@@ -8,7 +8,7 @@ Website v1.0 introduced the five-task report preview, workflow navigation and [t
 
 | Component | Availability | Evidence and limits |
 | --- | --- | --- |
-| Audit Kit 0.4.0 | Local installation from source | Offline LeRobot audit. Measured lengths and score logs determine which comparisons are available. |
+| Audit Kit 0.4.0 | [PyPI](https://pypi.org/project/egooddball/0.4.0/) and source checkout | Offline LeRobot audit. Measured lengths and score logs determine which comparisons are available. |
 | [EO-replay-1](replay/index.html) | Offline package and two Hub datasets | Author replay only. Separate from paper results and EO1 review. |
 | Paper v2 | [Published estimates](https://arxiv.org/html/2611.38981v2#S5.T2) | Five exploratory FIPER comparisons. The web preview uses rounded Table 2 values. See the paper for uncertainty. |
 | Example reports | [Synthetic replay](https://xli431.github.io/egooddball-benchmark/synthetic.html) | Demonstrate the software with invented data. [Reproduction commands](../README.md#reproduce-the-synthetic-benchmark). |

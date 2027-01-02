@@ -32,11 +32,9 @@ p{max-width:80ch}.toolbar{gap:10px;margin:20px 0}select,button{font:600 15px sys
 <div class="links"><a href="https://huggingface.co/datasets/xli431/EgoOddball-UR3-FailureScores">UR3 data ↗</a><a href="https://huggingface.co/xli431/CoreSense-UR3Monitor">Model card ↗</a></div></section>
 <section><small>03 / POLICY OUTCOMES · ARCHIVED PAIRS</small><h2>Same 32 starts, two policies</h2><p>Diffusion Policy succeeded on 8 starts and ACT on 3. Six starts favored Diffusion alone, one favored ACT alone. The paired difference was +15.6 percentage points [0.0, 31.3]. This small comparison mixes training and inference settings. It does not rank monitors.</p></section>
 <section><small>04 / REPRODUCE OR CONTRIBUTE</small><h2>Run the audit on a CPU</h2>
-<pre>git clone https://github.com/xli431/egooddball-benchmark.git
-cd egooddball-benchmark
-python -m pip install .
+<pre>python -m pip install egooddball==0.4.0
 egooddball benchmark --suite all --output replay</pre>
-<div class="links"><a href="https://colab.research.google.com/github/xli431/egooddball-benchmark/blob/main/examples/Replay.ipynb">Open Colab ↗</a><a href="https://github.com/xli431/egooddball-benchmark/tree/main/protocols">Protocol ↗</a><a href="https://github.com/xli431/egooddball-benchmark/blob/main/protocols/tracks.md">Test your scores ↗</a><a href="https://github.com/xli431/egooddball-benchmark/issues/new?template=monitor.yml">Submit scores ↗</a></div>
+<div class="links"><a href="https://pypi.org/project/egooddball/">PyPI ↗</a><a href="https://colab.research.google.com/github/xli431/egooddball-benchmark/blob/main/examples/Replay.ipynb">Open Colab ↗</a><a href="https://github.com/xli431/egooddball-benchmark/tree/main/protocols">Protocol ↗</a><a href="https://github.com/xli431/egooddball-benchmark/blob/main/protocols/tracks.md">Test your scores ↗</a><a href="https://github.com/xli431/egooddball-benchmark/issues/new?template=monitor.yml">Submit scores ↗</a></div>
 <p><a href="../#results">Published estimates</a> use other tasks and detectors. This page shows author analyses. The <a href="../verified.html">independent board</a> requires separate review.</p></section>
 <footer>UR3 CobotOps · Tyrovolas, Aliev, Antonelli &amp; Stylios (2024) · <a href="https://doi.org/10.24432/C5J891">UCI</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Derived predictions and labels.<br>Research use only. These reports do not authorize physical actions.</footer></main>
 <script>
