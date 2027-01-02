@@ -1,0 +1,20 @@
+name: CPU replay
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install .
+      - run: python -m unittest discover -s tests
+      - run: egooddball benchmark --suite all --output run
+      - run: diff -u docs/replay/metrics.csv run/metrics.csv
+      - run: docker build -t eo-audit . && docker run --rm --network none eo-audit

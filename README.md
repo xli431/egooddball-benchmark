@@ -1,12 +1,48 @@
 <p align="center"><a href="https://huggingface.co/spaces/xli431/EgoOddball"><img src="docs/mark.svg" width="76" alt="Open EgoOddball on Hugging Face"></a></p>
 
-# EgoOddball — Evaluation & Data Quality for Robot Learning
+# EgoOddball Benchmark
 
-**See beyond the clock.** · [What is EgoOddball?](https://xli431.github.io/egooddball-benchmark/articles/what-is-egooddball.html) · [Articles](https://xli431.github.io/egooddball-benchmark/articles/)
+**Can your robot failure monitor beat a clock?**
 
-A shared evaluation and delivery inspection toolkit for egocentric data providers and buyers. Measure interaction visibility, compare data quality, and verify deliveries against agreed requirements.
+[Run the benchmark](https://xli431.github.io/egooddball-benchmark/replay/) · [Hugging Face collection](https://huggingface.co/collections/xli431/egooddball-benchmark-start-here) · [Colab](https://colab.research.google.com/github/xli431/egooddball-benchmark/blob/main/examples/Replay.ipynb) · [Protocols](protocols/) · [Paper](https://arxiv.org/abs/2611.38981)
 
-Compare robot failure monitors against a sensor-free timer. Use the same review criteria across a delivery.
+A timer scored **0.908 AUROC** on 640 held-out ACT PushT simulations, yet **never raised an alarm** at its calibrated operating point. Restricting observation to the first 50 steps brought AUROC to 0.500. Inspect the recorded episodes and try another monitor.
+
+~~~sh
+git clone https://github.com/xli431/egooddball-benchmark.git
+cd egooddball-benchmark
+python -m pip install .
+egooddball benchmark --suite pusht --output pusht-report
+egooddball benchmark --suite ur3 --output ur3-report
+~~~
+
+Run locally on CPU with Python 3.9+ or use `docker build -t eo-audit .` followed by `docker run --rm --network none eo-audit`. The benchmark checks bundled CSV digests, replays scores and emits JSON and CSV. No simulator or GPU required for score replay.
+
+| Evidence | What you can reproduce | Scope |
+| --- | --- | --- |
+| [PushT](https://huggingface.co/datasets/xli431/EgoOddball-PushT-Rollouts) | Clock, command gap and low motion on 256 pilot and 1,024 follow-up simulations | One ACT checkpoint, two disjoint cohorts. No event onset labels. |
+| [UR3](https://huggingface.co/datasets/xli431/EgoOddball-UR3-FailureScores) | Three sensor variants per target across 36 held-out cycles | Current faults, two targets. [Data attribution](egooddball/assets/NOTICE.md). |
+| [Policy comparison](egooddball/assets/paired.csv) | 32 matched ACT and Diffusion Policy outcomes | Archived, not a detector comparison. |
+
+**Read results by evidence level.** [Paper estimates](https://xli431.github.io/egooddball-benchmark/#results) · [Author replays](https://xli431.github.io/egooddball-benchmark/replay/) · [Independent reviews](https://xli431.github.io/egooddball-benchmark/verified.html). Author replays are separate from independent submissions.
+
+### Research tracks
+
+| Track | Current scope | Evidence still needed |
+|---|---|---|
+| T1 Time bias | Recorded PushT timer and two online signals | More policies and independently reproduced scores |
+| T2 Early warning | Fixed prefixes and alarm replay | Independently annotated onset and last useful intervention time |
+| T3 Generalization | Disjoint reset seeds only | Frozen unseen tasks, policies and sites |
+| T4 Sensor reliability | UR3 telemetry variants | Paired sensor corruption and shared-failure controls |
+| T5 Intervention value | Protocol proposal only | Paired recovery trials with matched false-stop budgets and deadlines |
+
+### Compatibility
+
+ACT generated the released simulation traces. Diffusion Policy contributes archived outcomes. FIPER and Sentinel are supported as score profiles with specified rules. SAFE, OpenVLA, π₀, GR00T and SmolVLA need compatible recorded scores and original-method validation before leaderboard claims. [Connect a new method](protocols/#submit-your-own-monitor).
+
+## Data quality workspace
+
+Review delivery metadata and interaction visibility separately from failure detection.
 
 [Review hand–object visibility](https://xli431.github.io/egooddball-benchmark/#visual) → [Check agreed delivery rules](https://xli431.github.io/egooddball-benchmark/#batch) → [Compare cost per visible hour](https://xli431.github.io/egooddball-benchmark/#suppliers)
 

@@ -1,0 +1,6 @@
+*
+!egooddball/
+!egooddball/**
+!README.md
+!LICENSE
+!pyproject.toml

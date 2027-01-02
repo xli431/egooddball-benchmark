@@ -57,7 +57,11 @@ def discover(args, parser):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Offline robot failure monitor audit")
+    import sys
+    if sys.argv[1:2] == ["benchmark"]:
+        from .suites import main as replay
+        return replay(sys.argv[2:])
+    parser = argparse.ArgumentParser(description="Offline robot failure monitor audit. Run egooddball benchmark --help for recorded suites.")
     parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("command", choices=["demo", "audit", "lerobot"])
     parser.add_argument(

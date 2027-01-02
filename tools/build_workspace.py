@@ -65,8 +65,8 @@ end=page.index('<div class="grasp">',start)
 intro=page[start:end]
 paths=intro[intro.index('<div class="paths">'):intro.index('<div class="hero">')]
 paths=paths.replace('Check my recordings →','Check episode mix →').replace('Inspect a sample →','Inspect episode lengths →')
-patch(intro,'''<div class="lead"><div><h1>See beyond the clock.</h1>
-<p>A shared evaluation and delivery inspection toolkit for egocentric data providers and buyers. Measure interaction visibility, compare data quality, and verify deliveries against agreed requirements.</p></div>
+patch(intro,'''<div class="lead"><div><h1>Can your monitor beat a clock?</h1>
+<p>Replay ACT on PushT and compare three monitors on the same runs. Inspect recorded UR3 faults separately. <a href="replay/index.html" target="_blank" rel="noopener"><b>Open benchmark results ↗</b></a></p></div>
 <button class="primary" id="guided">Try guided audit →</button></div>
 <div class="delivery" role="group" aria-label="Egocentric data delivery workflow">
 <button data-jump="visual"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4M6 12h6m-3-3v6"/></svg><span><b>Data providers</b><small>Review footage</small></span></button>

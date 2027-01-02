@@ -1,0 +1,2 @@
+# PushT ACT replication · v1
+The first 256 resets yielded only 9 CAL and 8 TEST successes. Keep that pilot intact. Repeat the same diagnostic on disjoint seeds 714000–715023, first 384 CAL, last 640 TEST. Fixed sample size irrespective of results. No pooling, changes to metrics, checkpoint, execution cadence or direction. This is a same-machine follow-up by the authors, selected after seeing pilot class counts. It does not qualify for independent verification.
