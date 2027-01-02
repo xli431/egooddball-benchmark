@@ -2,7 +2,7 @@ __pycache__/
 *.egg-info/
 build/
 dist/
-replay/
+/replay/
 inventory/
 matched/
 *.hdf5

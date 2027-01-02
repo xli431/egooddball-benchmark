@@ -1,0 +1,332 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="1008" viewBox="0 0 1040 1008">
+<title>EgoOddball author replay. Each metric uses a zero to one scale.</title>
+<rect width="100%" height="100%" fill="#f9f7fc"/>
+<g font-family="sans-serif" font-size="14" fill="#291944">
+<text x="24" y="33" font-weight="bold" font-size="20">EgoOddball   /   Author replay</text>
+<text x="24" y="62">Compare methods within groups only. Each bar runs from 0 to 1. Lower false alarm rates are better.</text>
+<text x="24" y="95">Cohort and window or target</text><text x="290" y="95">Signal</text>
+<text x="490" y="95" font-weight="bold">AUROC</text>
+<text x="625" y="95" font-weight="bold">Recall</text>
+<text x="760" y="95" font-weight="bold">False alarms</text>
+<text x="895" y="95" font-weight="bold">Balanced acc.</text>
+<path d="M24 105 H1010" stroke="#d5cbe4"/>
+<text x="24" y="125">pilot/full</text><text x="290" y="125">Clock</text>
+<rect x="490" y="115" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="115" width="58.125" height="10" fill="#6038ad"/>
+<text x="558" y="125">0.938</text>
+<rect x="625" y="115" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="115" width="0.000" height="10" fill="#6038ad"/>
+<text x="693" y="125">0.000</text>
+<rect x="760" y="115" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="115" width="0.000" height="10" fill="#ad461f"/>
+<text x="828" y="125">0.000</text>
+<rect x="895" y="115" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="115" width="31.000" height="10" fill="#6038ad"/>
+<text x="963" y="125">0.500</text>
+<text x="24" y="162">pilot/full</text><text x="290" y="162">Command gap</text>
+<rect x="490" y="152" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="152" width="20.267" height="10" fill="#6038ad"/>
+<text x="558" y="162">0.327</text>
+<rect x="625" y="152" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="152" width="2.039" height="10" fill="#6038ad"/>
+<text x="693" y="162">0.033</text>
+<rect x="760" y="152" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="152" width="7.750" height="10" fill="#ad461f"/>
+<text x="828" y="162">0.125</text>
+<rect x="895" y="152" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="152" width="28.145" height="10" fill="#6038ad"/>
+<text x="963" y="162">0.454</text>
+<text x="24" y="199">pilot/full</text><text x="290" y="199">Low motion</text>
+<rect x="490" y="189" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="189" width="38.903" height="10" fill="#6038ad"/>
+<text x="558" y="199">0.627</text>
+<rect x="625" y="189" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="189" width="13.461" height="10" fill="#6038ad"/>
+<text x="693" y="199">0.217</text>
+<rect x="760" y="189" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="189" width="0.000" height="10" fill="#ad461f"/>
+<text x="828" y="199">0.000</text>
+<rect x="895" y="189" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="189" width="37.730" height="10" fill="#6038ad"/>
+<text x="963" y="199">0.609</text>
+<path d="M24 216 H1010" stroke="#d5cbe4"/>
+<text x="24" y="236">pilot/before50</text><text x="290" y="236">Clock</text>
+<rect x="490" y="226" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="226" width="31.000" height="10" fill="#6038ad"/>
+<text x="558" y="236">0.500</text>
+<rect x="625" y="226" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="226" width="0.000" height="10" fill="#6038ad"/>
+<text x="693" y="236">0.000</text>
+<rect x="760" y="226" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="226" width="0.000" height="10" fill="#ad461f"/>
+<text x="828" y="236">0.000</text>
+<rect x="895" y="226" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="226" width="31.000" height="10" fill="#6038ad"/>
+<text x="963" y="236">0.500</text>
+<text x="24" y="273">pilot/before50</text><text x="290" y="273">Command gap</text>
+<rect x="490" y="263" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="263" width="22.562" height="10" fill="#6038ad"/>
+<text x="558" y="273">0.364</text>
+<rect x="625" y="263" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="263" width="0.816" height="10" fill="#6038ad"/>
+<text x="693" y="273">0.013</text>
+<rect x="760" y="263" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="263" width="7.750" height="10" fill="#ad461f"/>
+<text x="828" y="273">0.125</text>
+<rect x="895" y="263" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="263" width="27.533" height="10" fill="#6038ad"/>
+<text x="963" y="273">0.444</text>
+<text x="24" y="310">pilot/before50</text><text x="290" y="310">Low motion</text>
+<rect x="490" y="300" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="300" width="37.093" height="10" fill="#6038ad"/>
+<text x="558" y="310">0.598</text>
+<rect x="625" y="300" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="300" width="0.816" height="10" fill="#6038ad"/>
+<text x="693" y="310">0.013</text>
+<rect x="760" y="300" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="300" width="0.000" height="10" fill="#ad461f"/>
+<text x="828" y="310">0.000</text>
+<rect x="895" y="300" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="300" width="31.408" height="10" fill="#6038ad"/>
+<text x="963" y="310">0.507</text>
+<path d="M24 327 H1010" stroke="#d5cbe4"/>
+<text x="24" y="347">pilot/unfinished50</text><text x="290" y="347">Clock</text>
+<rect x="490" y="337" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="337" width="31.000" height="10" fill="#6038ad"/>
+<text x="558" y="347">0.500</text>
+<rect x="625" y="337" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="337" width="0.000" height="10" fill="#6038ad"/>
+<text x="693" y="347">0.000</text>
+<rect x="760" y="337" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="337" width="0.000" height="10" fill="#ad461f"/>
+<text x="828" y="347">0.000</text>
+<rect x="895" y="337" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="337" width="31.000" height="10" fill="#6038ad"/>
+<text x="963" y="347">0.500</text>
+<text x="24" y="384">pilot/unfinished50</text><text x="290" y="384">Command gap</text>
+<rect x="490" y="374" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="374" width="22.562" height="10" fill="#6038ad"/>
+<text x="558" y="384">0.364</text>
+<rect x="625" y="374" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="374" width="0.816" height="10" fill="#6038ad"/>
+<text x="693" y="384">0.013</text>
+<rect x="760" y="374" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="374" width="7.750" height="10" fill="#ad461f"/>
+<text x="828" y="384">0.125</text>
+<rect x="895" y="374" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="374" width="27.533" height="10" fill="#6038ad"/>
+<text x="963" y="384">0.444</text>
+<text x="24" y="421">pilot/unfinished50</text><text x="290" y="421">Low motion</text>
+<rect x="490" y="411" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="411" width="37.093" height="10" fill="#6038ad"/>
+<text x="558" y="421">0.598</text>
+<rect x="625" y="411" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="411" width="0.816" height="10" fill="#6038ad"/>
+<text x="693" y="421">0.013</text>
+<rect x="760" y="411" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="411" width="0.000" height="10" fill="#ad461f"/>
+<text x="828" y="421">0.000</text>
+<rect x="895" y="411" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="411" width="31.408" height="10" fill="#6038ad"/>
+<text x="963" y="421">0.507</text>
+<path d="M24 438 H1010" stroke="#d5cbe4"/>
+<text x="24" y="458">replication/full</text><text x="290" y="458">Clock</text>
+<rect x="490" y="448" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="448" width="56.306" height="10" fill="#6038ad"/>
+<text x="558" y="458">0.908</text>
+<rect x="625" y="448" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="448" width="0.000" height="10" fill="#6038ad"/>
+<text x="693" y="458">0.000</text>
+<rect x="760" y="448" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="448" width="0.000" height="10" fill="#ad461f"/>
+<text x="828" y="458">0.000</text>
+<rect x="895" y="448" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="448" width="31.000" height="10" fill="#6038ad"/>
+<text x="963" y="458">0.500</text>
+<text x="24" y="495">replication/full</text><text x="290" y="495">Command gap</text>
+<rect x="490" y="485" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="485" width="31.459" height="10" fill="#6038ad"/>
+<text x="558" y="495">0.507</text>
+<rect x="625" y="485" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="485" width="6.504" height="10" fill="#6038ad"/>
+<text x="693" y="495">0.105</text>
+<rect x="760" y="485" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="485" width="8.857" height="10" fill="#ad461f"/>
+<text x="828" y="495">0.143</text>
+<rect x="895" y="485" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="485" width="29.824" height="10" fill="#6038ad"/>
+<text x="963" y="495">0.481</text>
+<text x="24" y="532">replication/full</text><text x="290" y="532">Low motion</text>
+<rect x="490" y="522" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="522" width="29.037" height="10" fill="#6038ad"/>
+<text x="558" y="532">0.468</text>
+<rect x="625" y="522" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="522" width="1.679" height="10" fill="#6038ad"/>
+<text x="693" y="532">0.027</text>
+<rect x="760" y="522" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="522" width="1.265" height="10" fill="#ad461f"/>
+<text x="828" y="532">0.020</text>
+<rect x="895" y="522" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="522" width="31.207" height="10" fill="#6038ad"/>
+<text x="963" y="532">0.503</text>
+<path d="M24 549 H1010" stroke="#d5cbe4"/>
+<text x="24" y="569">replication/before50</text><text x="290" y="569">Clock</text>
+<rect x="490" y="559" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="559" width="31.000" height="10" fill="#6038ad"/>
+<text x="558" y="569">0.500</text>
+<rect x="625" y="559" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="559" width="0.000" height="10" fill="#6038ad"/>
+<text x="693" y="569">0.000</text>
+<rect x="760" y="559" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="559" width="0.000" height="10" fill="#ad461f"/>
+<text x="828" y="569">0.000</text>
+<rect x="895" y="559" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="559" width="31.000" height="10" fill="#6038ad"/>
+<text x="963" y="569">0.500</text>
+<text x="24" y="606">replication/before50</text><text x="290" y="606">Command gap</text>
+<rect x="490" y="596" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="596" width="30.340" height="10" fill="#6038ad"/>
+<text x="558" y="606">0.489</text>
+<rect x="625" y="596" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="596" width="5.560" height="10" fill="#6038ad"/>
+<text x="693" y="606">0.090</text>
+<rect x="760" y="596" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="596" width="6.327" height="10" fill="#ad461f"/>
+<text x="828" y="606">0.102</text>
+<rect x="895" y="596" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="596" width="30.617" height="10" fill="#6038ad"/>
+<text x="963" y="606">0.494</text>
+<text x="24" y="643">replication/before50</text><text x="290" y="643">Low motion</text>
+<rect x="490" y="633" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="633" width="28.745" height="10" fill="#6038ad"/>
+<text x="558" y="643">0.464</text>
+<rect x="625" y="633" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="633" width="0.105" height="10" fill="#6038ad"/>
+<text x="693" y="643">0.002</text>
+<rect x="760" y="633" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="633" width="0.000" height="10" fill="#ad461f"/>
+<text x="828" y="643">0.000</text>
+<rect x="895" y="633" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="633" width="31.052" height="10" fill="#6038ad"/>
+<text x="963" y="643">0.501</text>
+<path d="M24 660 H1010" stroke="#d5cbe4"/>
+<text x="24" y="680">replication/unfinished50</text><text x="290" y="680">Clock</text>
+<rect x="490" y="670" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="670" width="31.000" height="10" fill="#6038ad"/>
+<text x="558" y="680">0.500</text>
+<rect x="625" y="670" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="670" width="0.000" height="10" fill="#6038ad"/>
+<text x="693" y="680">0.000</text>
+<rect x="760" y="670" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="670" width="0.000" height="10" fill="#ad461f"/>
+<text x="828" y="680">0.000</text>
+<rect x="895" y="670" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="670" width="31.000" height="10" fill="#6038ad"/>
+<text x="963" y="680">0.500</text>
+<text x="24" y="717">replication/unfinished50</text><text x="290" y="717">Command gap</text>
+<rect x="490" y="707" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="707" width="30.340" height="10" fill="#6038ad"/>
+<text x="558" y="717">0.489</text>
+<rect x="625" y="707" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="707" width="5.560" height="10" fill="#6038ad"/>
+<text x="693" y="717">0.090</text>
+<rect x="760" y="707" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="707" width="6.327" height="10" fill="#ad461f"/>
+<text x="828" y="717">0.102</text>
+<rect x="895" y="707" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="707" width="30.617" height="10" fill="#6038ad"/>
+<text x="963" y="717">0.494</text>
+<text x="24" y="754">replication/unfinished50</text><text x="290" y="754">Low motion</text>
+<rect x="490" y="744" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="744" width="28.745" height="10" fill="#6038ad"/>
+<text x="558" y="754">0.464</text>
+<rect x="625" y="744" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="744" width="0.105" height="10" fill="#6038ad"/>
+<text x="693" y="754">0.002</text>
+<rect x="760" y="744" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="744" width="0.000" height="10" fill="#ad461f"/>
+<text x="828" y="754">0.000</text>
+<rect x="895" y="744" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="744" width="31.052" height="10" fill="#6038ad"/>
+<text x="963" y="754">0.501</text>
+<path d="M24 771 H1010" stroke="#d5cbe4"/>
+<text x="24" y="791">ur3/Robot_ProtectiveStop</text><text x="290" y="791">tool_current</text>
+<rect x="490" y="781" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="781" width="42.817" height="10" fill="#6038ad"/>
+<text x="558" y="791">0.691</text>
+<rect x="625" y="781" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="781" width="62.000" height="10" fill="#6038ad"/>
+<text x="693" y="791">1.000</text>
+<rect x="760" y="781" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="781" width="62.000" height="10" fill="#ad461f"/>
+<text x="828" y="791">1.000</text>
+<rect x="895" y="781" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="781" width="31.000" height="10" fill="#6038ad"/>
+<text x="963" y="791">0.500</text>
+<text x="24" y="828">ur3/Robot_ProtectiveStop</text><text x="290" y="828">all_currents</text>
+<rect x="490" y="818" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="818" width="61.343" height="10" fill="#6038ad"/>
+<text x="558" y="828">0.989</text>
+<rect x="625" y="818" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="818" width="62.000" height="10" fill="#6038ad"/>
+<text x="693" y="828">1.000</text>
+<rect x="760" y="818" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="818" width="31.850" height="10" fill="#ad461f"/>
+<text x="828" y="828">0.514</text>
+<rect x="895" y="818" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="818" width="46.075" height="10" fill="#6038ad"/>
+<text x="963" y="828">0.743</text>
+<text x="24" y="865">ur3/Robot_ProtectiveStop</text><text x="290" y="865">physical_multimodal</text>
+<rect x="490" y="855" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="855" width="61.608" height="10" fill="#6038ad"/>
+<text x="558" y="865">0.994</text>
+<rect x="625" y="855" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="855" width="62.000" height="10" fill="#6038ad"/>
+<text x="693" y="865">1.000</text>
+<rect x="760" y="855" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="855" width="22.386" height="10" fill="#ad461f"/>
+<text x="828" y="865">0.361</text>
+<rect x="895" y="855" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="855" width="50.807" height="10" fill="#6038ad"/>
+<text x="963" y="865">0.819</text>
+<path d="M24 882 H1010" stroke="#d5cbe4"/>
+<text x="24" y="902">ur3/grip_lost</text><text x="290" y="902">tool_current</text>
+<rect x="490" y="892" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="892" width="32.860" height="10" fill="#6038ad"/>
+<text x="558" y="902">0.530</text>
+<rect x="625" y="892" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="892" width="62.000" height="10" fill="#6038ad"/>
+<text x="693" y="902">1.000</text>
+<rect x="760" y="892" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="892" width="62.000" height="10" fill="#ad461f"/>
+<text x="828" y="902">1.000</text>
+<rect x="895" y="892" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="892" width="31.000" height="10" fill="#6038ad"/>
+<text x="963" y="902">0.500</text>
+<text x="24" y="939">ur3/grip_lost</text><text x="290" y="939">all_currents</text>
+<rect x="490" y="929" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="929" width="41.179" height="10" fill="#6038ad"/>
+<text x="558" y="939">0.664</text>
+<rect x="625" y="929" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="929" width="49.370" height="10" fill="#6038ad"/>
+<text x="693" y="939">0.796</text>
+<rect x="760" y="929" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="929" width="46.543" height="10" fill="#ad461f"/>
+<text x="828" y="939">0.751</text>
+<rect x="895" y="929" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="929" width="32.414" height="10" fill="#6038ad"/>
+<text x="963" y="939">0.523</text>
+<text x="24" y="976">ur3/grip_lost</text><text x="290" y="976">physical_multimodal</text>
+<rect x="490" y="966" width="62" height="10" fill="#e1dbec"/>
+<rect x="490" y="966" width="45.207" height="10" fill="#6038ad"/>
+<text x="558" y="976">0.729</text>
+<rect x="625" y="966" width="62" height="10" fill="#e1dbec"/>
+<rect x="625" y="966" width="51.667" height="10" fill="#6038ad"/>
+<text x="693" y="976">0.833</text>
+<rect x="760" y="966" width="62" height="10" fill="#e1dbec"/>
+<rect x="760" y="966" width="43.223" height="10" fill="#ad461f"/>
+<text x="828" y="976">0.697</text>
+<rect x="895" y="966" width="62" height="10" fill="#e1dbec"/>
+<rect x="895" y="966" width="35.222" height="10" fill="#6038ad"/>
+<text x="963" y="976">0.568</text>
+</g></svg>

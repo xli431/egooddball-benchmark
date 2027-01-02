@@ -13,8 +13,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: python -m pip install .
-      - run: python -m unittest discover -s tests
+      - run: python -m pip install ".[robomind,parquet]"
+      - run: python -c "import pyarrow, h5py"
+      - run: python -m unittest discover -s tests -v
       - run: egooddball benchmark --suite all --output run
       - run: diff -u docs/replay/metrics.csv run/metrics.csv
+      - run: diff -u docs/replay/table.tex run/table.tex && diff -u docs/replay/metrics.svg run/metrics.svg
       - run: docker build -t eo-audit . && docker run --rm --network none eo-audit

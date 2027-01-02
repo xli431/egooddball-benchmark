@@ -4,19 +4,17 @@
 
 **Can your robot failure monitor beat a clock?**
 
-[Run the benchmark](https://xli431.github.io/egooddball-benchmark/replay/) · [Hugging Face collection](https://huggingface.co/collections/xli431/egooddball-benchmark-start-here) · [Colab](https://colab.research.google.com/github/xli431/egooddball-benchmark/blob/main/examples/Replay.ipynb) · [Protocols](protocols/) · [Paper](https://arxiv.org/abs/2611.38981)
+[Watch the 60-second demo](https://github.com/xli431/egooddball-benchmark/releases/download/v0.4.0/EgoOddball-60s.mp4) · [Install wheel](https://github.com/xli431/egooddball-benchmark/releases/tag/v0.4.0) · [Run the benchmark](https://xli431.github.io/egooddball-benchmark/replay/) · [Hugging Face collection](https://huggingface.co/collections/xli431/egooddball-benchmark-start-here) · [Colab](https://colab.research.google.com/github/xli431/egooddball-benchmark/blob/main/examples/Replay.ipynb) · [Protocols](protocols/) · [Paper](https://arxiv.org/abs/2611.38981)
 
 A timer scored **0.908 AUROC** on 640 held-out ACT PushT simulations, yet **never raised an alarm** at its calibrated operating point. Restricting observation to the first 50 steps brought AUROC to 0.500. Inspect the recorded episodes and try another monitor.
 
 ~~~sh
-git clone https://github.com/xli431/egooddball-benchmark.git
-cd egooddball-benchmark
-python -m pip install .
+python -m pip install git+https://github.com/xli431/egooddball-benchmark.git@v0.4.0
 egooddball benchmark --suite pusht --output pusht-report
 egooddball benchmark --suite ur3 --output ur3-report
 ~~~
 
-Run locally on CPU with Python 3.9+ or use `docker build -t eo-audit .` followed by `docker run --rm --network none eo-audit`. The benchmark checks bundled CSV digests, replays scores and emits JSON and CSV. No simulator or GPU required for score replay.
+Run locally on CPU with Python 3.9+ or, from a repository checkout, use `docker build -t eo-audit .` followed by `docker run --rm --network none eo-audit`. The benchmark checks bundled CSV digests, replays scores and writes JSON, CSV, [SVG](docs/replay/metrics.svg) and LaTeX to a new folder. No simulator or GPU required for score replay.
 
 | Evidence | What you can reproduce | Scope |
 | --- | --- | --- |

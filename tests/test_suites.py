@@ -33,3 +33,11 @@ class OfflineReplays(unittest.TestCase):
             self.assertEqual(r['windows']['full']['Clock']['n'],n)
             self.assertEqual(r['windows']['unfinished50']['Clock']['auroc'],.5)
             self.assertEqual(r['windows']['before50']['Clock']['n'],n)
+
+    def test_report_exports(self):
+        from xml.etree import ElementTree
+        report=s.run('ur3')
+        files=s.render_report(report)
+        ElementTree.fromstring(files['metrics.svg'])
+        self.assertEqual(files['table.tex'].count(r'grip\_lost'),3)
+        self.assertNotIn('pilot/',files['metrics.svg'])

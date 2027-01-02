@@ -170,3 +170,38 @@ def main(argv):
         a.output.mkdir(parents=True,exist_ok=False)
         (a.output/"results.json").write_text(body,encoding="utf-8")
         (a.output/"metrics.csv").write_text(table(report),encoding="utf-8")
+
+        for filename, text in render_report(report).items():
+            (a.output/filename).write_text(text,encoding="utf-8")
+
+
+def render_report(report):
+    """Render the same metric rows for papers and quick visual checks."""
+    rows = list(csv.DictReader(table(report).splitlines()))
+    tex = [r'\begin{tabular}{llrrrr}',r'Group & Signal & AUROC & Recall & FPR & bAcc \\',r'\hline']
+    height = 120 + 37*len(rows)
+    svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="{height}" viewBox="0 0 1040 {height}">',
+           '<title>EgoOddball author replay. Each metric uses a zero to one scale.</title>',
+           '<rect width="100%" height="100%" fill="#f9f7fc"/>',
+           '<g font-family="sans-serif" font-size="14" fill="#291944">',
+           '<text x="24" y="33" font-weight="bold" font-size="20">EgoOddball   /   Author replay</text>',
+           '<text x="24" y="62">Compare methods within groups only. Each bar runs from 0 to 1. Lower false alarm rates are better.</text>',
+           '<text x="24" y="95">Cohort and window or target</text><text x="290" y="95">Signal</text>']
+    fields = ('auroc','recall','fpr','bacc')
+    for i, name in enumerate(('AUROC','Recall','False alarms','Balanced acc.')):
+        svg.append(f'<text x="{490+135*i}" y="95" font-weight="bold">{name}</text>')
+    for j, r in enumerate(rows):
+        y = 125+37*j
+        if not j%3:
+            svg.append(f'<path d="M24 {y-20} H1010" stroke="#d5cbe4"/>')
+        tex.append(' & '.join([r['group'].replace('_',r'\_'),r['method'].replace('_',r'\_')]+
+                              [f'{float(r[field]):.3f}' for field in fields])+r' \\')
+        svg.append(f'<text x="24" y="{y}">{r["group"]}</text><text x="290" y="{y}">{r["method"]}</text>')
+        for i, field in enumerate(fields):
+            x, val = 490+135*i, float(r[field])
+            color = '#ad461f' if field=='fpr' else '#6038ad'
+            svg += [f'<rect x="{x}" y="{y-10}" width="62" height="10" fill="#e1dbec"/>',
+                    f'<rect x="{x}" y="{y-10}" width="{62*val:.3f}" height="10" fill="{color}"/>',
+                    f'<text x="{x+68}" y="{y}">{val:.3f}</text>']
+    return {'table.tex':'\n'.join(tex+[r'\end{tabular}'])+'\n',
+            'metrics.svg':'\n'.join(svg+['</g></svg>'])+'\n'}
