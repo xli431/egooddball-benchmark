@@ -1,0 +1,57 @@
+name: PyPI v0.4.0
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pypi.yml']
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the verified v0.4.0 wheel to PyPI
+        required: true
+        type: boolean
+        default: false
+permissions: {}
+concurrency: egooddball-pypi-040
+env:
+  WHEEL: egooddball-0.4.0-py3-none-any.whl
+  HASH: 4e56bfd7ecd064fc9005387eeda7c6ce2df6605a11c6e873c082bf77fda9a791
+  RELEASE: https://github.com/xli431/egooddball-benchmark/releases/download/v0.4.0
+jobs:
+  validate:
+    if: github.repository == 'xli431/egooddball-benchmark' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Verify the published GitHub wheel
+        run: |
+          curl -fsSL --retry 3 "$RELEASE/$WHEEL" -o "$WHEEL"
+          echo "$HASH  $WHEEL" | sha256sum -c -
+      - name: Validate metadata and run both suites from the wheel
+        run: |
+          python3 -m venv checks
+          checks/bin/python -m pip install --quiet twine
+          checks/bin/twine check --strict "$WHEEL"
+          python3 -m venv clean
+          clean/bin/python -m pip install --no-index --no-deps "$WHEEL"
+          clean/bin/egooddball benchmark --suite all --output report > /dev/null
+          test "$(wc -l < report/metrics.csv)" -eq 25
+          grep -F 'replication/full,Clock,640,591,0.908163,' report/metrics.csv
+          grep -F 'ur3/grip_lost,physical_multimodal,1137,54,0.729139,' report/metrics.csv
+  publish:
+    needs: validate
+    if: github.event_name == 'workflow_dispatch' && inputs.publish && github.actor == 'xli431' && github.triggering_actor == 'xli431' && github.ref == 'refs/heads/main' && github.repository == 'xli431/egooddball-benchmark'
+    environment:
+      name: pypi
+      url: https://pypi.org/project/egooddball/0.4.0/
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+    steps:
+      - name: Fetch only the pinned wheel without executing it
+        run: |
+          mkdir dist
+          curl -fsSL --retry 3 "$RELEASE/$WHEEL" -o "dist/$WHEEL"
+          echo "$HASH  dist/$WHEEL" | sha256sum -c -
+      - name: Publish through PyPI Trusted Publishing
+        uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
